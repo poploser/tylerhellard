@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bubblevision — Internet Archive Shuffle TV</title>
+<style>
+:root{
+  --ink:#202329;--cream:#f4eddb;--cream2:#e8dfc9;--pink:#f05b87;--red:#d94a45;
+  --teal:#58bdb5;--yellow:#f4c95d;--shadow:#17191d;--muted:#77746d;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:
+ radial-gradient(circle at 12% 18%,#ffffff 0 1px,transparent 2px),
+ radial-gradient(circle at 80% 70%,#ffffff 0 1px,transparent 2px),
+ #d8d0bd;background-size:31px 31px;color:var(--ink);
+ font-family: ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;display:grid;place-items:center;padding:28px 14px}
+.shell{width:min(100%,900px)}
+.brand{display:flex;justify-content:space-between;align-items:end;margin:0 auto 14px;max-width:820px;padding:0 8px}
+.brand h1{font-size:clamp(22px,4vw,34px);letter-spacing:.1em;text-transform:uppercase;margin:0;font-weight:950}
+.brand small{font-size:10px;letter-spacing:.2em;color:#5d5b55;text-transform:uppercase}
+.tv{position:relative;margin:auto;width:min(100%,820px);padding:clamp(20px,4vw,38px);border-radius:54px 54px 62px 62px;
+ background:linear-gradient(145deg,#fff8e8,#d9ceb7 62%,#c7bba4);border:2px solid #fff9e9;
+ box-shadow:inset 0 3px 5px #fff, inset 0 -9px 16px #a69a82,0 18px 0 #958a77,0 26px 38px #34312b55}
+.tv:before{content:"";position:absolute;inset:9px;border-radius:46px 46px 54px 54px;border:1px solid #b9ad96;pointer-events:none}
+.topline{display:flex;justify-content:space-between;align-items:center;margin:0 8px 17px;position:relative;z-index:1}
+.logo{font-size:12px;font-weight:1000;letter-spacing:.24em;color:#756c5b}
+.powerlamp{display:flex;gap:8px;align-items:center;font-size:9px;font-weight:900;letter-spacing:.15em;color:#756c5b}
+.lamp{width:9px;height:9px;border-radius:50%;background:#777;box-shadow:inset 0 1px 2px #2228}
+.lamp.on{background:#ef594f;box-shadow:0 0 10px #ef594f,0 0 18px #ef594f88}
+.screen-frame{position:relative;background:linear-gradient(145deg,#4a4c4d,#222629);padding:clamp(9px,2vw,16px);border-radius:38px;box-shadow:inset 0 4px 12px #000b,0 2px 1px #fff9}
+.screen{position:relative;overflow:hidden;aspect-ratio:16/9;border-radius:28px;background:#080d12;box-shadow:inset 0 0 30px #000,0 0 0 2px #111;isolation:isolate}
+.screen video{width:100%;height:100%;object-fit:contain;background:#05080b;display:block}
+.screen.off video{visibility:hidden}
+.screen.off:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,#171b20,#030507 75%);z-index:2}
+.screen.off:before{content:"";position:absolute;z-index:3;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:#c5e7e3;box-shadow:0 0 14px 7px #7acfc0;transform:translate(-50%,-50%);opacity:.55}
+.scanlines{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:.22;background:repeating-linear-gradient(to bottom,transparent 0px,transparent 3px,#000 4px)}
+.glass{position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(130deg,#ffffff22 0%,transparent 28%,transparent 70%,#ffffff0c 100%);border-radius:inherit}
+.screen.wobble video{animation:wobble 7.3s infinite steps(1)}
+@keyframes wobble{0%,94%,96%,100%{transform:translateX(0) skewX(0)}94.5%{transform:translateX(2px) skewX(.25deg)}95%{transform:translateX(-2px) skewX(-.3deg)}95.5%{transform:translateX(1px)}}
+.screen-label{position:absolute;z-index:6;left:15px;right:15px;bottom:13px;display:flex;justify-content:space-between;gap:12px;align-items:end;pointer-events:none;text-shadow:0 2px 5px #000}
+.screen-label span{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#d7e4dd;background:#071018a8;padding:5px 8px;border-radius:3px;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.screen-label .channel{color:#f4d77d}
+.controls{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center;margin:22px 8px 4px;position:relative;z-index:1}
+.control-group{display:flex;gap:13px;align-items:center}
+.control-group.right{justify-content:flex-end}
+.knob{width:54px;height:54px;border-radius:50%;border:2px solid #b4a88f;background:repeating-conic-gradient(from 0deg,#e9e0cd 0 8deg,#c8bda7 8deg 12deg);box-shadow:inset 0 2px 3px #fff,0 4px 0 #998e7b,0 6px 8px #0003;position:relative;cursor:pointer;transition:transform .12s}
+.knob:after{content:"";position:absolute;width:5px;height:13px;top:6px;left:calc(50% - 2.5px);border-radius:4px;background:#55534e}
+.knob:active{transform:translateY(3px);box-shadow:inset 0 2px 3px #fff,0 1px 0 #998e7b}
+.knob.power{width:62px;height:62px;background:repeating-conic-gradient(#f9d3d0 0 8deg,#dfaaa5 8deg 12deg)}
+.knob.power:after{background:#9b3937}
+.control-caption{font-size:9px;letter-spacing:.16em;font-weight:950;color:#77705f;text-transform:uppercase;text-align:center;margin-top:10px}
+.center-control{text-align:center}
+.center-control .knob{margin:auto}
+.dial{display:flex;align-items:center;gap:6px}
+.dial .knob{width:45px;height:45px}
+.speaker{width:100px;height:48px;border-radius:8px;background:repeating-linear-gradient(to bottom,#8d826e 0 2px,transparent 2px 5px);opacity:.65}
+.status{margin:19px auto 0;max-width:760px;background:#25282b;color:#eee5d4;border-radius:12px;padding:13px 17px;display:grid;grid-template-columns:1fr auto;gap:8px 18px;box-shadow:inset 0 2px 5px #0008,0 4px 0 #a79b84}
+.now{min-width:0}.eyebrow{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#e7bd66;font-weight:900}
+.title{font-size:clamp(14px,2.4vw,19px);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}
+.listname{font-size:11px;color:#c5c3bb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.counter{align-self:center;text-align:right;font-size:10px;letter-spacing:.12em;color:#c5c3bb;white-space:nowrap}
+.counter strong{display:block;font-size:17px;color:#f4d27a;margin-bottom:3px}
+.loader{margin:18px auto 0;max-width:760px;background:#f6f0e2;border:1px solid #b9ad96;border-radius:12px;padding:14px 16px;box-shadow:0 4px 0 #b4a88f}
+.loader label{display:block;font-size:10px;letter-spacing:.17em;font-weight:950;text-transform:uppercase;color:#756c5b;margin-bottom:8px}
+.urlrow{display:flex;gap:8px}
+.urlrow input{min-width:0;flex:1;border:1px solid #b8ad99;border-radius:7px;padding:11px 12px;font:inherit;font-size:13px;background:#fffdf7;color:#292a2c;outline:none}
+.urlrow input:focus{border-color:#4b9e98;box-shadow:0 0 0 3px #58bdb533}
+.go{border:0;border-radius:7px;background:#d94a45;color:white;padding:0 20px;font-weight:1000;letter-spacing:.13em;cursor:pointer;box-shadow:0 3px 0 #9c302d}
+.go:active{transform:translateY(2px);box-shadow:0 1px 0 #9c302d}
+.help{font-size:10px;color:#817a6c;margin-top:8px;line-height:1.45}
+.message{font-size:11px;min-height:16px;margin-top:8px;color:#6b655b}
+.message.error{color:#b43d39}
+.footer{text-align:center;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#716b5e;margin:24px 0 0}
+@media(max-width:560px){
+ body{padding:16px 9px}.tv{border-radius:35px;padding:16px 12px}.tv:before{inset:6px;border-radius:30px}
+ .screen{border-radius:19px}.screen-frame{border-radius:27px;padding:8px}
+ .controls{gap:8px;margin:16px 3px 2px}.knob{width:43px;height:43px}.knob.power{width:52px;height:52px}
+ .dial{gap:3px}.dial .knob{width:39px;height:39px}.speaker{width:52px;height:38px}
+ .control-group{gap:7px}.status{margin-top:13px;padding:11px 12px}
+ .urlrow{flex-direction:column}.go{padding:11px}.counter{font-size:8px}
+}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="brand"><h1>Bubblevision</h1><small>Internet Archive Television</small></header>
+  <section class="tv" aria-label="Bubblevision television">
+    <div class="topline"><div class="logo">BV • MODEL 006</div><div class="powerlamp"><span class="lamp" id="lamp"></span><span id="powerText">STANDBY</span></div></div>
+    <div class="screen-frame">
+      <div class="screen off wobble" id="screen">
+        <video id="video" playsinline controls></video>
+        <div class="scanlines"></div><div class="glass"></div>
+        <div class="screen-label"><span id="screenList">NO SIGNAL</span><span class="channel" id="screenTitle">BUBBLEVISION</span></div>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="control-group">
+        <div><button class="knob" id="back" aria-label="Previous video"></button><div class="control-caption">Back</div></div>
+        <div class="speaker" aria-hidden="true"></div>
+      </div>
+      <div class="center-control"><button class="knob power" id="power" aria-label="Power"></button><div class="control-caption">On / Off</div></div>
+      <div class="control-group right">
+        <div class="speaker" aria-hidden="true"></div>
+        <div><button class="knob" id="skip" aria-label="Next video"></button><div class="control-caption">Skip</div></div>
+      </div>
+    </div>
+  </section>
+  <section class="status">
+    <div class="now"><div class="eyebrow">Now showing</div><div class="title" id="currentTitle">Waiting for a list…</div><div class="listname" id="currentList">Paste an Internet Archive list URL below</div></div>
+    <div class="counter"><strong id="position">— / —</strong>SHUFFLED PLAYLIST</div>
+  </section>
+  <section class="loader">
+    <label for="listUrl">Tune in to an Internet Archive list</label>
+    <div class="urlrow"><input id="listUrl" type="url" spellcheck="false" placeholder="https://archive.org/details/@username/lists/6/list-name"><button class="go" id="load">GO</button></div>
+    <div class="help">Paste any public Internet Archive list URL. Items and collections are expanded into playable videos where possible.</div>
+    <div class="message" id="message" role="status">Ready when you are.</div>
+  </section>
+  <div class="footer">A little television from the world’s biggest attic • archive.org</div>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const video = $('video');
+  let playlist = [], history = [], historyIndex = -1, isOn = false, listTitle = 'Internet Archive list';
+  let busy = false;
+  const setMessage = (text, error=false) => { $('message').textContent=text; $('message').classList.toggle('error',error); };
+  const esc = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const getVal = v => Array.isArray(v) ? v[0] : v;
+  function parseListUrl(raw) {
+    let u;
+    try { u = new URL(raw); } catch { throw new Error('That does not look like a valid URL.'); }
+    if (!/(^|\.)archive\.org$/i.test(u.hostname)) throw new Error('Please use a URL from archive.org.');
+    const p = u.pathname.match(/\/(?:details|download)\/@([^/]+)\/lists\/(\d+)(?:\/([^/?#]+))?/i);
+    if (!p) throw new Error('I could not find a list ID in that URL. Expected a URL like archive.org/details/@username/lists/6/list-name.');
+    return {username:decodeURIComponent(p[1]), id:p[2], slug:p[3] || ''};
+  }
+  async function fetchJSON(url, allowCorsProxy=false) {
+    // Keep the app as a single static HTML file. Try Internet Archive directly;
+    // if its custom-list endpoint does not allow this page's origin, try a
+    // general-purpose public relay. (cors.dev is intended for web.archive.org
+    // Wayback endpoints, not this archive.org user-list endpoint.)
+    const targets = [url];
+    if (allowCorsProxy) {
+      targets.push('https://api.allorigins.win/raw?url=' + encodeURIComponent(url));
+    }
+    let lastError = null;
+    for (const target of targets) {
+      try {
+        const r = await fetch(target, {headers:{'Accept':'application/json'}, cache:'no-store', credentials:'omit'});
+        const body = await r.text();
+        if (!r.ok) throw new Error(`HTTP ${r.status}: ${body.slice(0,180)}`);
+        try { return JSON.parse(body); }
+        catch { throw new Error(`The response was not JSON: ${body.slice(0,180)}`); }
+      } catch (e) {
+        lastError = e;
+        console.warn('Bubblevision request attempt failed:', target, e);
+      }
+    }
+    const detail = lastError?.message || 'Network error';
+    if (location.protocol === 'file:') {
+      throw new Error('This copy is being opened directly from your Mac (file://). Safari can block cross-origin API requests from local files, and public relays may reject the special “null” origin. The HTML itself is self-contained; upload this same file to your web server and open it over HTTPS to test the browser-to-Archive connection. Last error: ' + detail);
+    }
+    throw new Error(allowCorsProxy
+      ? `Could not retrieve the Internet Archive list directly or through the public relay. (${detail})`
+      : `Could not reach the Internet Archive API. (${detail})`);
+  }
+  function collectIdentifiers(data) {
+    const found = [];
+    const seen = new Set();
+    function walk(x, depth=0) {
+      if (!x || depth>8) return;
+      if (Array.isArray(x)) { x.forEach(v=>walk(v,depth+1)); return; }
+      if (typeof x !== 'object') return;
+      const id = x.identifier || x.item_identifier || x.itemIdentifier;
+      if (typeof id === 'string' && /^[\w.-]+$/.test(id) && !seen.has(id)) {
+        seen.add(id); found.push({identifier:id,title:getVal(x.title)||id,mediatype:getVal(x.mediatype)||''});
+      }
+      for (const [k,v] of Object.entries(x)) {
+        if (['identifier','item_identifier','itemIdentifier','title','mediatype'].includes(k)) continue;
+        if (typeof v === 'object') walk(v,depth+1);
+      }
+    }
+    walk(data);
+    return found;
+  }
+  async function getListData(list) {
+    // Public profile-list endpoint. The human-facing /details URL is not itself
+    // the JSON API; replace it with /services/users/@user/lists/{list-id}.
+    const username = encodeURIComponent(list.username).replace(/^%40/i, '@');
+    const url = `https://archive.org/services/users/${username}/lists/${encodeURIComponent(list.id)}`;
+    const data = await fetchJSON(url, true);
+    const members = data?.value?.members || data?.members || [];
+    const items = members.map(member => {
+      const id = member.identifier || member.item_identifier || member.itemIdentifier;
+      if (!id || typeof id !== 'string') return null;
+      return {
+        identifier: id,
+        title: member.title || member.item_title || id,
+        mediatype: member.mediatype || member.item_mediatype || ''
+      };
+    }).filter(Boolean);
+    if (!items.length) {
+      throw new Error(data?.error || data?.message || 'The Internet Archive returned this list, but it contained no readable members. Check that the list is public and still exists.');
+    }
+    return {data, items};
+  }
+  async function getMetadata(identifier) {
+    return fetchJSON(`https://archive.org/metadata/${encodeURIComponent(identifier)}`);
+  }
+  function playableFile(meta) {
+    const files = meta.files || [];
+    const good = files.filter(f => {
+      const name=(f.name||'').toLowerCase(), format=(f.format||'').toLowerCase();
+      if (f.source==='metadata' || name.startsWith('_') || /\.(jpg|jpeg|png|gif|txt|xml|json|srt|vtt|torrent|pdf)$/i.test(name)) return false;
+      return /\.(mp4|m4v|webm|ogv|mov)$/i.test(name) || /mpeg4|h\.264|webm|ogg video|quicktime/i.test(format);
+    });
+    good.sort((a,b)=>{
+      const score=f=> {
+        const n=(f.name||'').toLowerCase();
+        return (n.endsWith('_512kb.mp4')?0:0)+(n.endsWith('.mp4')?5:0)+(n.endsWith('.webm')?3:0)+(n.endsWith('.mov')?1:0) - (n.includes('sample')?10:0);
+      };
+      return score(b)-score(a);
+    });
+    return good[0] || null;
+  }
+  async function expandCollection(identifier, seenCollections, depth=0) {
+    if (depth>3 || seenCollections.has(identifier)) return [];
+    seenCollections.add(identifier);
+    const q = `collection:${identifier} AND mediatype:movies`;
+    const url = 'https://archive.org/advancedsearch.php?' + new URLSearchParams({
+      q, 'fl[]':'identifier,title,mediatype', rows:'1000', page:'1', output:'json'
+    });
+    const data = await fetchJSON(url);
+    return (data.response?.docs || []).map(d=>({identifier:d.identifier,title:d.title||d.identifier,mediatype:d.mediatype||'movies'}));
+  }
+  async function resolveVideos(items) {
+    const seenCollections = new Set(), candidates = [];
+    for (let i=0;i<items.length;i++) {
+      const item=items[i];
+      setMessage(`Inspecting list entry ${i+1} of ${items.length}: ${item.title || item.identifier}`);
+      try {
+        const meta=await getMetadata(item.identifier);
+        const m=meta.metadata || {};
+        const mediatype=getVal(m.mediatype)||item.mediatype;
+        if (mediatype === 'collection') {
+          setMessage(`Opening collection ${item.identifier}…`);
+          const members=await expandCollection(item.identifier,seenCollections);
+          candidates.push(...members);
+        } else {
+          candidates.push({ ...item, _metadata: meta });
+        }
+      } catch(e) { console.warn('Skipping unavailable list entry',item.identifier,e); }
+    }
+    const unique=[...new Map(candidates.map(x=>[x.identifier,x])).values()];
+    const videos=[];
+    for(let i=0;i<unique.length;i++){
+      const item=unique[i];
+      setMessage(`Checking video ${i+1} of ${unique.length}: ${item.title || item.identifier}`);
+      try{
+        const meta=item._metadata || await getMetadata(item.identifier);
+        const m=meta.metadata || {};
+        const mediatype=getVal(m.mediatype)||item.mediatype;
+        const file=playableFile(meta);
+        if(file && (mediatype==='movies' || /\\.(mp4|m4v|webm|ogv|mov)$/i.test(file.name||''))){
+          videos.push({id:item.identifier,title:getVal(m.title)||item.title||item.identifier,url:`https://archive.org/download/${encodeURIComponent(item.identifier)}/${file.name.split('/').map(encodeURIComponent).join('/')}`});
+        }
+      }catch(e){console.warn('Skipping unavailable item',item.identifier,e);}
+    }
+    return videos;
+  }
+  function shuffle(a) {
+    const x=[...a];
+    for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}
+    return x;
+  }
+  function updateDisplay() {
+    const item=historyIndex>=0?playlist[history[historyIndex]]:null;
+    $('currentTitle').textContent=item?item.title:'Waiting for a list…';
+    $('currentList').textContent=listTitle;
+    $('screenList').textContent=listTitle;
+    $('screenTitle').textContent=item?item.title:'BUBBLEVISION';
+    $('position').textContent=item?`${historyIndex+1} / ${playlist.length}`:'— / —';
+  }
+  async function playIndex(index) {
+    if(!playlist.length) return;
+    historyIndex=index;
+    const item=playlist[history[index]];
+    updateDisplay();
+    video.src=item.url;
+    video.load();
+    if(isOn){
+      try{await video.play();setMessage('On the air. Shuffling your list.');}
+      catch(e){setMessage('This video could not autoplay. Press play on the screen to start it.',true);}
+    }
+  }
+  async function next() {
+    if(!playlist.length) return;
+    if(historyIndex < history.length-1) return playIndex(historyIndex+1);
+    let remaining=playlist.map((_,i)=>i).filter(i=>!history.includes(i));
+    if(!remaining.length) remaining=playlist.map((_,i)=>i).filter(i=>i!==history[historyIndex]);
+    if(!remaining.length) return;
+    const nextIndex=remaining[Math.floor(Math.random()*remaining.length)];
+    history.push(nextIndex);
+    return playIndex(history.length-1);
+  }
+  async function previous() {
+    if(historyIndex>0) return playIndex(historyIndex-1);
+    setMessage('You are at the beginning of this shuffle.');
+  }
+  async function loadList() {
+    if(busy)return;
+    busy=true;$('load').disabled=true;$('load').textContent='…';
+    try{
+      const parsed=parseListUrl($('listUrl').value.trim());
+      setMessage('Contacting the Internet Archive…');
+      const {data,items}=await getListData(parsed);
+      const title = data?.value?.title || data?.value?.name || data?.list?.title || data?.title || data?.name || parsed.slug.replace(/[-_]/g,' ') || `List ${parsed.id}`;
+      listTitle=String(getVal(title));
+      setMessage(`Found ${items.length} list entries. Looking for videos…`);
+      const videos=await resolveVideos(items);
+      if(!videos.length) throw new Error('I found the list entries, but could not find playable video files in them. Try a list containing Internet Archive movie items.');
+      playlist=shuffle(videos);history=[];historyIndex=-1;
+      $('screen').classList.remove('off'); // screen state is controlled by power below
+      if(!isOn){$('screen').classList.add('off');}
+      await next();
+      setMessage(`Loaded ${videos.length} playable videos from “${listTitle}”.`);
+      if(isOn) { try{await video.play();}catch(e){} }
+    }catch(e){setMessage(e.message||'Something went wrong while loading the list.',true);}
+    finally{busy=false;$('load').disabled=false;$('load').textContent='GO';}
+  }
+  function powerToggle() {
+    isOn=!isOn;
+    $('screen').classList.toggle('off',!isOn);
+    $('lamp').classList.toggle('on',isOn);
+    $('powerText').textContent=isOn?'ON AIR':'STANDBY';
+    if(isOn){
+      if(playlist.length){video.play().catch(()=>setMessage('Press play on the screen to start this video.',true));}
+      else setMessage('TV is on. Load an Internet Archive list to begin.');
+    }else video.pause();
+  }
+  $('load').addEventListener('click',loadList);
+  $('listUrl').addEventListener('keydown',e=>{if(e.key==='Enter')loadList();});
+  $('power').addEventListener('click',powerToggle);
+  $('skip').addEventListener('click',next);
+  $('back').addEventListener('click',previous);
+  video.addEventListener('ended',next);
+  video.addEventListener('error',()=>{if(isOn&&playlist.length)setMessage('This video could not be played by your browser. Skip to try another.',true);});
+  $('listUrl').value='https://archive.org/details/@tylerhellard/lists/6/wrestling';
+  updateDisplay();
+})();
+</script>
+</body>
+</html>
