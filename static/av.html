@@ -1269,7 +1269,7 @@ input[type=range]::-moz-range-thumb{width:15px;height:28px;border-radius:3px;bor
   }
   function setTvMsg(t) { tvMsg.textContent = t || ""; }
   // YouTube playlist: a standard embed iframe with the autoplay permission, controlled by postMessage.
-  var yt = { frame: null, list: null, started: false };
+  var yt = { frame: null, list: null, started: false, errors: 0 };
   function ytCommand(func, args) {
     if (!yt.frame || !yt.frame.contentWindow) return;
     yt.frame.contentWindow.postMessage(JSON.stringify({ event: "command", func: func, args: args || [] }), "*");
@@ -1291,8 +1291,16 @@ input[type=range]::-moz-range-thumb{width:15px;height:28px;border-radius:3px;bor
       ytStart();
       setTimeout(ytStart, 1500);
     }
+    if (d.event === "onError") {
+      // A blocked, private or removed video: skip to another random video in the shuffled playlist.
+      yt.errors += 1;
+      if (yt.errors > 10) { setTvMsg("CHANNEL BLOCKED"); return; }
+      setTimeout(function () { ytCommand("nextVideo"); }, 600);
+      return;
+    }
     var state = d.event === "onStateChange" ? d.info
       : (d.event === "infoDelivery" && d.info ? d.info.playerState : null);
+    if (state === 1) yt.errors = 0;
     if (state === 0) ytCommand("nextVideo");
   }
   window.addEventListener("message", ytMessage);
@@ -1300,9 +1308,11 @@ input[type=range]::-moz-range-thumb{width:15px;height:28px;border-radius:3px;bor
   function pauseTv() { ytCommand("stopVideo"); }
 
   function playList(list) {
-    if (yt.frame && yt.list === list) { ytCommand("playVideo"); return; }
+    // Every time the playlist is tuned in, reshuffle it and start from a random video.
+    if (yt.frame && yt.list === list) { yt.errors = 0; ytStart(); return; }
     yt.list = list;
     yt.started = false;
+    yt.errors = 0;
     var src = "https://www.youtube.com/embed/videoseries?list=" + encodeURIComponent(list) +
       "&enablejsapi=1&autoplay=1&playsinline=1&controls=0&disablekb=1&fs=0&rel=0&modestbranding=1" +
       "&iv_load_policy=3&origin=" + encodeURIComponent(window.location.origin);
@@ -1320,15 +1330,9 @@ input[type=range]::-moz-range-thumb{width:15px;height:28px;border-radius:3px;bor
     });
   }
 
-  function onWeb() {
-    var p = window.location.protocol;
-    return p === "http:" || p === "https:";
-  }
   function showChannel() {
     if (!tv.on) { setMode("off"); setTvMsg(""); pauseTv(); return; }
     var list = playlistId(PLAYLISTS[String(tv.ch)]);
-    // YouTube refuses to embed from file:// or the app's preview (about:srcdoc) with error 153.
-    if (list && !onWeb()) { pauseTv(); setMode("static"); setTvMsg("OPEN ONLINE TO WATCH"); return; }
     if (list) { setTvMsg(""); setMode("yt"); playList(list); return; }
     pauseTv();
     if (tv.ch % 2) { setMode("bars"); setTvMsg(""); }
