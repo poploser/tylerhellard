@@ -13,8 +13,8 @@
             "id": "https://tylerhellard.com/poploser/the-cat-rave-selector/",
             "url": "https://tylerhellard.com/poploser/the-cat-rave-selector/",
             "title": "🔗 Links / #music",
-            "summary": "🎧 The Cat Rave Selector. I hadn’t noticed the (now quite old) trend of DJs playing to web cams. It’s odd, but also kind of designed not to be watched at all. / Citizen DJ. / Attention K-Mart Shoppers, an archive of in-store tapes.",
-            "content_html": "<p>🎧 The Cat Rave <a href=\"https://thecatrave.com/selector\">Selector</a>. I hadn’t noticed the (now quite old) trend of DJs playing to web cams. It’s odd, but also kind of designed not to be watched at all. / <a href=\"https://citizen-dj.labs.loc.gov/\">Citizen DJ</a>. / <a href=\"https://www.attentionshoppers.net/\">Attention K-Mart Shoppers</a>, an archive of in-store tapes. </p>",
+            "summary": "🎧 The Cat Rave Selector. I hadn’t noticed the (now quite old) trend of DJs playing to web cams. It’s odd and kind of designed not to be watched at all. / Citizen DJ. / Attention K-Mart Shoppers, an archive of in-store tapes.",
+            "content_html": "<p>🎧 <a href=\"https://thecatrave.com/selector\"><strong>The Cat Rave Selector</strong></a>. I hadn’t noticed the (now quite old) trend of DJs playing to web cams. It’s odd and kind of designed not to be watched at all. / <a href=\"https://citizen-dj.labs.loc.gov/\"><strong>Citizen DJ</strong></a>. / <a href=\"https://www.attentionshoppers.net/\"><strong>Attention K-Mart Shoppers</strong></a>, an archive of in-store tapes. </p>",
             "author": {
                 "name": "Tyler Hellard"
             },
@@ -23,7 +23,7 @@
                    "links"
             ],
             "date_published": "2026-12-09T08:04:00-06:00",
-            "date_modified": "2026-12-09T14:20:15-06:00"
+            "date_modified": "2026-12-09T14:22:48-06:00"
         },
         {
             "id": "https://tylerhellard.com/poploser/the-enduring-lesson-of-the-exploding-whale/",
