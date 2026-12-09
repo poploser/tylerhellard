@@ -1,0 +1,751 @@
+
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    /* Dark Obsidian Studio with Neon Rim Glow */
+    .studio-backdrop {
+      background:
+        radial-gradient(ellipse at 50% 20%, rgba(0, 240, 255, 0.14) 0%, rgba(8, 10, 15, 0) 60%),
+        radial-gradient(circle at 82% 82%, rgba(255, 42, 133, 0.12) 0%, rgba(8, 10, 15, 0) 55%),
+        #080a0f;
+    }
+
+    /* Glossy Stormtrooper ABS Polymer Outer Cabinet */
+    .walnut-cabinet {
+      background: linear-gradient(145deg, #ffffff 0%, #eef2f8 45%, #d6dee9 100%);
+      box-shadow:
+        0 32px 72px rgba(0, 0, 0, 0.88),
+        0 0 36px rgba(0, 240, 255, 0.12),
+        inset 0 2px 2px rgba(255, 255, 255, 0.98),
+        inset 0 -4px 10px rgba(130, 145, 168, 0.45);
+      border-color: #c2ccd9 !important;
+    }
+
+    .rack-rail {
+      background: linear-gradient(90deg, #0b0d12 0%, #1d222b 45%, #11141a 100%);
+      box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.12), inset -1px 0 0 rgba(0, 0, 0, 0.8);
+    }
+
+    /* High-Gloss White Stormtrooper ABS Faceplate */
+    .deck-chassis {
+      background: linear-gradient(175deg, rgba(255, 255, 255, 0.96) 0%, rgba(242, 246, 252, 0.98) 38%, #e2e8f2 72%, #d4dce8 100%);
+      box-shadow:
+        0 18px 40px rgba(10, 14, 22, 0.42),
+        inset 0 3px 2px rgba(255, 255, 255, 1),
+        inset 0 -4px 8px rgba(140, 154, 175, 0.45);
+      border-color: #b8c4d4 !important;
+    }
+
+    /* Glossy Visor-Black + Neon Cyan Light-Pipe Bezels */
+    .bakelite-bezel {
+      background: linear-gradient(165deg, #1b2029 0%, #0d1016 55%, #07090d 100%);
+      box-shadow:
+        0 10px 26px rgba(0, 0, 0, 0.45),
+        0 0 18px rgba(0, 240, 255, 0.35),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.25),
+        inset 0 0 0 2px rgba(0, 240, 255, 0.75);
+    }
+
+    .tv-bakelite-bezel {
+      border-radius: 36px;
+      background: linear-gradient(160deg, #1f2530 0%, #0d1016 48%, #06080c 100%);
+      box-shadow:
+        0 12px 26px rgba(0, 0, 0, 0.55),
+        0 0 20px rgba(0, 240, 255, 0.32),
+        inset 0 2px 3px rgba(255, 255, 255, 0.22),
+        inset 0 0 0 2px rgba(0, 240, 255, 0.75);
+    }
+
+    .bakelite-badge {
+      background: linear-gradient(165deg, #161a22 0%, #0a0c11 100%);
+      box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.3),
+        0 0 12px rgba(0, 240, 255, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
+        inset 0 0 0 1px rgba(0, 240, 255, 0.7);
+    }
+
+    .cream-trim {
+      background: linear-gradient(180deg, #ffffff 0%, #e8eef6 100%);
+      box-shadow:
+        0 2px 8px rgba(0, 240, 255, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        inset 0 -1px 2px rgba(120, 135, 158, 0.35);
+    }
+
+    .tv-cream-trim {
+      border-radius: 28px;
+      background: linear-gradient(170deg, #ffffff 0%, #eef3f9 55%, #d6dfe9 100%);
+      box-shadow:
+        0 3px 10px rgba(0, 240, 255, 0.25),
+        inset 0 2px 3px rgba(255, 255, 255, 1),
+        inset 0 -3px 5px rgba(120, 135, 158, 0.35);
+    }
+
+    .rack-screw {
+      background: radial-gradient(circle at 35% 35%, #f5f8fc 0%, #9aa5b5 60%, #4b5563 100%);
+      box-shadow: 0 2px 3px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.85);
+    }
+
+    .rack-screw::after {
+      content: "";
+      position: absolute;
+      inset: 50% 3px auto 3px;
+      height: 2px;
+      transform: translateY(-50%) rotate(-28deg);
+      background: #141820;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    /* Recessed Cassette Well */
+    .cassette-well {
+      background:
+        radial-gradient(ellipse at 50% 45%, rgba(0, 240, 255, 0.14) 0%, rgba(9, 11, 16, 0.98) 72%),
+        #090b10;
+      box-shadow:
+        inset 0 8px 22px rgba(0, 0, 0, 0.95),
+        inset 0 0 14px rgba(0, 240, 255, 0.12),
+        0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    /* Real Compact Cassette Proportions (100mm x 63.5mm) */
+    .cassette-shell {
+      width: 100%;
+      max-width: 492px;
+      aspect-ratio: 100 / 63.5;
+      background: linear-gradient(175deg, #2d323c 0%, #171a21 60%, #0d0f14 100%);
+      box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.85),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.22),
+        inset 0 -2px 3px rgba(0, 0, 0, 0.85);
+      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cassette-shell.is-ejected {
+      transform: translateY(-8px) scale(1.015);
+    }
+
+    /* An unloaded deck shows the empty cassette well, not a permanently printed tape. */
+    .cassette-shell.is-empty > * { visibility: hidden; opacity: 0; }
+    .cassette-shell.is-loading { opacity: 0; }
+    .cassette-shell { transition: opacity 180ms ease, transform 300ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .cassette-shell.is-loading { transition: none; }
+    .cassette-well { perspective: 1100px; }
+    .cassette-door-glass { transform-style: preserve-3d; }
+
+    .cassette-label-paper {
+      background: linear-gradient(180deg, #ffffff 0%, #eef2f7 100%);
+      box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.15), 0 1px 2px rgba(0, 0, 0, 0.45);
+    }
+
+    .cassette-window-cutout {
+      background: linear-gradient(180deg, #0b0d12 0%, #161a22 100%);
+      box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.92), 0 1px 0 rgba(0, 240, 255, 0.25);
+    }
+
+    .cassette-bridge {
+      background: linear-gradient(180deg, #232830 0%, #12151a 100%);
+      clip-path: polygon(6% 0%, 94% 0%, 100% 100%, 0% 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    /* Smoked Acrylic Hinged Door with Cool Specular Sheen */
+    .cassette-door-glass {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(0, 240, 255, 0.05) 36%,
+        rgba(8, 10, 15, 0.18) 60%,
+        rgba(255, 255, 255, 0.14) 100%
+      );
+      box-shadow:
+        inset 0 0 0 2px rgba(0, 240, 255, 0.4),
+        inset 0 2px 10px rgba(255, 255, 255, 0.25),
+        0 8px 18px rgba(0, 0, 0, 0.55);
+      transform-origin: bottom center;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      will-change: transform, opacity;
+      transition: transform 320ms cubic-bezier(.32,.02,.22,1), opacity 320ms ease;
+    }
+
+    .cassette-door-glass.is-open {
+      transform: perspective(900px) rotateX(-58deg) translateY(13px);
+      opacity: 0.68;
+    }
+
+    .spool-rotor {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    /* Curved CRT Television Tube */
+    .crt-housing {
+      border-radius: 24px;
+      background: linear-gradient(180deg, #1b2029 0%, #090b10 100%);
+      box-shadow:
+        inset 0 12px 28px rgba(0, 0, 0, 0.96),
+        inset 0 -3px 8px rgba(0, 240, 255, 0.15),
+        0 2px 5px rgba(0, 0, 0, 0.7);
+    }
+
+    .crt-glass {
+      aspect-ratio: 4 / 3;
+      border-radius: 28px / 24px;
+      background: radial-gradient(ellipse at 50% 45%, #162229 0%, #0a1014 68%, #040608 100%);
+      box-shadow:
+        inset 0 0 42px rgba(0, 0, 0, 0.92),
+        inset 0 3px 12px rgba(0, 240, 255, 0.16),
+        0 0 0 3px #07090d;
+    }
+
+    .crt-scanlines {
+      background: repeating-linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.28) 0px,
+        rgba(0, 0, 0, 0.28) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+    }
+
+    .crt-glare {
+      background: linear-gradient(
+        130deg,
+        rgba(255, 255, 255, 0.18) 0%,
+        rgba(0, 240, 255, 0.04) 28%,
+        rgba(0, 0, 0, 0) 52%,
+        rgba(255, 255, 255, 0.06) 100%
+      );
+    }
+
+    /* VHS Tape Slot & Split Flap Door */
+    .vhs-slot-well {
+      background: linear-gradient(180deg, #06080c 0%, #11151d 100%);
+      box-shadow:
+        inset 0 6px 16px rgba(0, 0, 0, 0.95),
+        0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+
+    .vhs-flap-door {
+      background: #090b10;
+      box-shadow:
+        inset 0 2px 6px rgba(0, 0, 0, 0.85),
+        0 4px 10px rgba(0, 0, 0, 0.7);
+    }
+
+    .vhs-flap-top {
+      background: linear-gradient(180deg, #252b36 0%, #151921 78%, #0d1016 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        inset 0 -1px 0 rgba(0, 240, 255, 0.45);
+      transform-origin: top center;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 250ms ease;
+    }
+
+    .vhs-flap-bottom {
+      background: linear-gradient(180deg, #1b2029 0%, #10141b 70%, #090b10 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(0, 240, 255, 0.25),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.85);
+      transform-origin: bottom center;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 250ms ease;
+    }
+
+    .vhs-flap-door.is-open .vhs-flap-top {
+      transform: perspective(600px) rotateX(62deg);
+      opacity: 0.45;
+    }
+
+    .vhs-flap-door.is-open .vhs-flap-bottom {
+      transform: perspective(600px) rotateX(-62deg);
+      opacity: 0.45;
+    }
+
+    .vhs-cassette-spine {
+      background: linear-gradient(180deg, #232833 0%, #11151d 100%);
+      box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(0, 240, 255, 0.3);
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .vhs-cassette-spine.is-ejected {
+      transform: translateY(6px) scale(1.02);
+    }
+
+    .handwriting-label {
+      font-family: 'Permanent Marker', cursive;
+      font-weight: 400;
+      line-height: 1.05;
+    }
+
+    /* Glossy Molded Plastic Transport Keys */
+    .mech-key {
+      background: linear-gradient(180deg, #ffffff 0%, #eef2f7 55%, #d6dee9 100%);
+      color: #11151d !important;
+      border: 1px solid #b8c4d4;
+      box-shadow:
+        0 6px 0 #8d99ab,
+        0 9px 14px rgba(10, 14, 22, 0.35),
+        inset 0 2px 0 rgba(255, 255, 255, 1);
+      transition: transform 80ms cubic-bezier(0.2, 0, 0, 1), box-shadow 80ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .mech-key:hover:not(:disabled) {
+      filter: brightness(1.03);
+      box-shadow:
+        0 6px 0 #8d99ab,
+        0 0 14px rgba(0, 240, 255, 0.35),
+        inset 0 2px 0 rgba(255, 255, 255, 1);
+    }
+
+    .mech-key.is-latched,
+    .mech-key:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow:
+        0 2px 0 #8d99ab,
+        0 0 16px rgba(0, 240, 255, 0.55),
+        inset 0 1px 2px rgba(0, 0, 0, 0.15);
+    }
+
+    .mech-key-accent {
+      background: linear-gradient(180deg, #1b2029 0%, #0d1016 65%, #07090d 100%);
+      color: #00f0ff !important;
+      border: 1px solid rgba(0, 240, 255, 0.8);
+      box-shadow:
+        0 6px 0 #040508,
+        0 0 18px rgba(0, 240, 255, 0.4),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .mech-key-accent.is-latched,
+    .mech-key-accent:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow:
+        0 2px 0 #040508,
+        0 0 22px rgba(0, 240, 255, 0.75),
+        inset 0 1px 2px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Neon Pilot Jewel & LEDs */
+    .jewel-off {
+      background: radial-gradient(circle at 35% 35%, #374151 0%, #111827 70%, #030712 100%);
+      box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .jewel-on-amber {
+      background: radial-gradient(circle at 35% 35%, #ffe6f2 0%, #ff2a85 50%, #990044 90%);
+      box-shadow: 0 0 14px rgba(255, 42, 133, 0.9), inset 0 1px 2px rgba(255, 255, 255, 0.85);
+    }
+
+    .jewel-on-red {
+      background: radial-gradient(circle at 35% 35%, #e6ffff 0%, #00f0ff 50%, #008b99 90%);
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.95), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+    }
+
+    .jewel-on-teal {
+      background: radial-gradient(circle at 35% 35%, #e6ffff 0%, #00f0ff 45%, #0099aa 85%, #004455 100%);
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.85), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+    }
+
+    /* Cool Electroluminescent VU Meter */
+    .vu-window {
+      background: linear-gradient(180deg, #f2fcff 0%, #d8f6ff 65%, #bceeff 100%);
+      box-shadow:
+        inset 0 4px 10px rgba(0, 60, 80, 0.25),
+        inset 0 0 16px rgba(0, 240, 255, 0.35),
+        0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .vu-needle {
+      transform-origin: 60px 56px;
+      transition: transform 90ms ease-out;
+    }
+
+    /* Pitch-Black Visor LED Tape Time Display */
+    .led-display {
+      background: linear-gradient(180deg, #05070a 0%, #0d1117 100%);
+      box-shadow:
+        inset 0 4px 10px rgba(0, 0, 0, 0.95),
+        inset 0 0 14px rgba(0, 240, 255, 0.14),
+        0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .led-digits {
+      color: #00f0ff !important;
+      text-shadow: 0 0 12px rgba(0, 240, 255, 0.75);
+    }
+
+    .led-digits-magenta {
+      color: #ff2a85 !important;
+      text-shadow: 0 0 12px rgba(255, 42, 133, 0.75);
+    }
+
+    /* Rotary VHF / AUX Channel Dial (Visor-Black + Chrome + Cyan) */
+    .channel-dial-well {
+      background: radial-gradient(circle, #06080c 0%, #10141c 74%, #1d2330 100%);
+      box-shadow: inset 0 6px 14px rgba(0, 0, 0, 0.95), 0 1px 0 rgba(255, 255, 255, 0.75);
+    }
+
+    .brass-dial-ring {
+      background:
+        conic-gradient(
+          from 0deg,
+          #e2e8f2 0deg,
+          #94a3b8 45deg,
+          #ffffff 95deg,
+          #64748b 155deg,
+          #cbd5e1 215deg,
+          #475569 275deg,
+          #f8fafc 325deg,
+          #e2e8f2 360deg
+        );
+      box-shadow:
+        0 10px 20px rgba(0, 0, 0, 0.85),
+        0 0 16px rgba(0, 240, 255, 0.4),
+        inset 0 2px 3px rgba(255, 255, 255, 0.9);
+    }
+
+    .dial-grip-bar {
+      background: linear-gradient(180deg, #252b36 0%, #0d1016 55%, #05070a 100%);
+      box-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.8),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.25);
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .channel-detent-btn {
+      transition: transform 120ms ease, color 120ms ease;
+    }
+
+    .channel-detent-btn:hover {
+      transform: scale(1.12);
+    }
+
+    /* Glossy Stormtrooper Volume Fader with Neon Cyan Indicator */
+    .volume-fader {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 14px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #07090d 0%, #171c24 100%);
+      box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.95), 0 1px 0 rgba(255, 255, 255, 0.75);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .volume-fader::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 40px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #ffffff 0%, #e2e8f2 50%, #c0cbd9 100%);
+      border: 2px solid #00f0ff;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.45), 0 0 14px rgba(0, 240, 255, 0.65), inset 0 1px 0 #ffffff;
+      cursor: grab;
+    }
+
+    .volume-fader::-moz-range-thumb {
+      width: 28px;
+      height: 40px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #ffffff 0%, #e2e8f2 50%, #c0cbd9 100%);
+      border: 2px solid #00f0ff;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.45), 0 0 14px rgba(0, 240, 255, 0.65), inset 0 1px 0 #ffffff;
+      cursor: grab;
+    }
+
+    /* Louvered Vent Grille */
+    .louver-slot {
+      background: linear-gradient(180deg, #0b0d12 0%, #1b2029 100%);
+      box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    /* Stormtrooper Visor-Black Speaker Grille with Neon Strip */
+    .speaker-grille-frame {
+      background: linear-gradient(180deg, #252d39 0%, #090c12 100%);
+      padding: 8px !important;
+      border: 2px solid #596779 !important;
+      box-shadow: inset 0 5px 12px rgba(0, 0, 0, 0.98), 0 2px 0 rgba(255,255,255,.7);
+    }
+
+    .speaker-grille-mesh {
+      background-color: #171e28;
+      background-image:
+        radial-gradient(circle, #b7c3d2 0.95px, #667486 1.35px, #202936 2.15px, transparent 2.5px),
+        repeating-linear-gradient(0deg, rgba(255,255,255,.13) 0 1px, transparent 1px 4px),
+        repeating-linear-gradient(90deg, rgba(0,0,0,.5) 0 1px, transparent 1px 4px);
+      background-size: 7px 7px, 4px 4px, 4px 4px;
+      background-position: 0 0, 0 0, 0 0;
+      box-shadow: inset 0 4px 12px rgba(0, 0, 0, .95), inset 0 0 0 1px rgba(255,255,255,.18);
+    }
+    .speaker-grille-mesh > div { display: none; }
+
+    /* Media Shelf Bays (Glossy White/Obsidian with Neon Cyan Strip) */
+    .tape-shelf-bay {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(0, 240, 255, 0.22) 0%, rgba(10, 12, 18, 0.96) 72%),
+        linear-gradient(180deg, #090b10 0%, #141821 90%, #1e2430 100%);
+      box-shadow:
+        inset 0 10px 24px rgba(0, 0, 0, 0.92),
+        inset 0 1px 0 rgba(0, 240, 255, 0.55),
+        0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .walnut-shelf-plank {
+      background: linear-gradient(180deg, #ffffff 0%, #e4ebf4 55%, #c8d2e0 100%);
+      box-shadow:
+        0 6px 14px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+      border-color: #b8c4d4 !important;
+    }
+
+    .cassette-case {
+      width: 44px;
+      height: 312px;
+      flex-shrink: 0;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.25) 0%, rgba(16, 20, 28, 0.9) 14%, rgba(16, 20, 28, 0.9) 86%, rgba(255, 255, 255, 0.18) 100%);
+      box-shadow:
+        2px 0 5px rgba(0, 0, 0, 0.85),
+        -1px 0 2px rgba(0, 0, 0, 0.65),
+        inset 0 2px 1px rgba(255, 255, 255, 0.3),
+        inset 0 -2px 2px rgba(0, 0, 0, 0.8);
+      transition: transform 140ms cubic-bezier(0.2, 0, 0, 1), box-shadow 140ms ease;
+    }
+
+    .cassette-case:hover {
+      transform: translateY(-6px);
+      box-shadow:
+        0 8px 16px rgba(0, 0, 0, 0.85),
+        0 0 14px rgba(0, 240, 255, 0.45),
+        inset 0 2px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .cassette-case.is-loaded {
+      transform: translateY(-10px);
+      box-shadow:
+        0 10px 20px rgba(0, 0, 0, 0.9),
+        0 0 0 2px #00f0ff,
+        0 0 18px rgba(0, 240, 255, 0.65);
+    }
+
+    .vhs-case {
+      width: 64px;
+      height: 556px;
+      flex-shrink: 0;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0%, rgba(16, 20, 28, 0.9) 12%, rgba(16, 20, 28, 0.9) 88%, rgba(255, 255, 255, 0.16) 100%);
+      box-shadow:
+        3px 0 6px rgba(0, 0, 0, 0.85),
+        -1px 0 3px rgba(0, 0, 0, 0.65),
+        inset 0 2px 1px rgba(255, 255, 255, 0.3),
+        inset 0 -2px 2px rgba(0, 0, 0, 0.8);
+      transition: transform 140ms cubic-bezier(0.2, 0, 0, 1), box-shadow 140ms ease;
+    }
+
+    .vhs-case:hover {
+      transform: translateY(-6px);
+      box-shadow:
+        0 8px 16px rgba(0, 0, 0, 0.85),
+        0 0 14px rgba(0, 240, 255, 0.45),
+        inset 0 2px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .vhs-case.is-loaded {
+      transform: translateY(-10px);
+      box-shadow:
+        0 10px 20px rgba(0, 0, 0, 0.9),
+        0 0 0 2px #00f0ff,
+        0 0 18px rgba(0, 240, 255, 0.65);
+    }
+
+    .spine-text {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+
+    .handwriting-spine {
+      display: block;
+      max-height: 100%;
+      max-width: 2.2em;
+      overflow: hidden;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      font-family: 'Permanent Marker', cursive;
+      font-weight: 400;
+      font-size: clamp(10px, 1.1vw, 17px);
+      letter-spacing: 0.01em;
+      line-height: 1.02;
+      text-align: center;
+    }
+
+    .handwriting-deck-label {
+      flex: 1 1 auto;
+      min-width: 0;
+      max-height: 2.15em;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      font-family: 'Permanent Marker', cursive;
+      font-weight: 400;
+      font-size: clamp(25px, 3.1vw, 34px);
+      line-height: 1.04;
+    }
+
+    .handwriting-vhs-spine {
+      font-family: 'Bebas Neue', sans-serif;
+      font-weight: 400;
+      font-size: 36px;
+      letter-spacing: 0.06em;
+      line-height: 1;
+    }
+
+    .studio-onair-box {
+      background:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 2px, transparent 2px, transparent 5px),
+        linear-gradient(180deg, #1a202c 0%, #0d1016 100%);
+      border: 2px solid #2b3545;
+      box-shadow:
+        inset 0 4px 12px rgba(0, 0, 0, 0.85),
+        inset 0 -2px 6px rgba(0, 0, 0, 0.7);
+      color: #64748b;
+      transition: all 180ms ease;
+    }
+
+    .studio-onair-box.is-on-air {
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,.12) 0px, rgba(255,255,255,.12) 2px, transparent 2px, transparent 5px),
+        radial-gradient(ellipse at center, #ffd2a6 0%, #d85b2b 58%, #8d2e18 100%);
+      border-color: #e18b61;
+      color: #1c100b;
+      box-shadow: 0 0 18px rgba(200,67,38,.38), inset 0 0 18px rgba(255,255,255,.35);
+    }
+    .radio-status{font:600 11px/1.4 monospace;letter-spacing:.12em;text-transform:uppercase;color:#74695f}
+    .caster-shell{background:#f7f1e9;border:1px solid #c9b9a8;border-radius:5px;padding:10px;min-height:90px;overflow:hidden}
+    .caster-shell .cstrEmbed{width:100%;min-height:70px}
+    .caster-shell a{color:#74695f}
+    .caster-shell .cstrEmbed iframe{max-width:100%}
+  
+
+/* Publii page integration: keep the page and rack surround pure white. */
+.site-main--mixtapes,
+.av-rack-page,
+.av-rack-page .studio-backdrop {
+  background: #fff !important;
+  background-image: none !important;
+}
+.av-rack-page{max-width:100%;overflow:hidden;padding:18px 0 26px}
+.av-rack-page main{max-width:1120px!important}
+.av-rack-page .walnut-cabinet{box-shadow:inset 0 2px 2px rgba(255,255,255,.98),inset 0 -4px 10px rgba(130,145,168,.45)}
+.av-rack-page .crt-glass video{width:100%;height:100%;object-fit:contain;background:#050505}
+.av-rack-page .crt-glass .crt-message{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#65ff8d;font:700 14px monospace;text-align:center;padding:20px;text-shadow:0 0 8px #65ff8d}
+.av-rack-page .av-status{font:12px monospace;color:#b7c5d8;margin-top:6px;min-height:18px}
+.av-rack-page .vhs-case{min-width:38px;max-width:56px;height:112px;flex:0 0 auto}
+.av-rack-page .case{cursor:pointer}
+.av-rack-page .case.is-loaded{outline:2px solid #00e5ff;outline-offset:2px}
+.av-rack-page button:disabled{opacity:.45;cursor:not-allowed}
+.av-rack-page .crt-glass{min-height:240px;aspect-ratio:4/3}
+.av-rack-page .crt-glass .crt-scanlines,.av-rack-page .crt-glass .crt-glare{z-index:3}
+@media(max-width:640px){.av-rack-page{padding:8px 0}.av-rack-page .walnut-cabinet{padding:7px}.av-rack-page .deck-chassis{padding:9px}.av-rack-page .crt-glass{min-height:190px}}
+
+
+/* Update 19: functional radio, video and shelf corrections */
+.av-rack-page .studio-onair-box{background:linear-gradient(180deg,#1a202c 0%,#0d1016 100%);box-shadow:inset 0 4px 12px rgba(0,0,0,.85);color:#aeb6c2}
+.av-rack-page .studio-onair-box.is-on-air{background:linear-gradient(180deg,#f5c18b 0%,#d85b2b 100%);border-color:#e18b61;color:#24140c;box-shadow:inset 0 0 14px rgba(255,255,255,.3)}
+.av-rack-page .crt-glass{position:relative;overflow:hidden}
+.av-rack-page .crt-glass video{position:absolute;inset:0;z-index:2;width:100%;height:100%;display:block;object-fit:contain;background:#050505}
+.av-rack-page #channel-button-grid button{min-height:48px}
+.av-rack-page #channel-button-grid button small{display:none}
+.av-rack-page .caster-shell{min-height:120px}
+.av-rack-page .caster-shell .cstrEmbed{min-height:90px}
+.av-rack-page .vhs-case{height:112px;min-width:44px;max-width:58px}
+.av-rack-page .case{min-width:44px;max-width:58px;height:112px;flex:0 0 44px}
+.av-rack-page .case .st{writing-mode:vertical-rl;transform:rotate(180deg);font-size:10px;line-height:1.1;overflow:hidden;max-height:90px}
+.av-rack-page .case .paper{height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.av-rack-page .case .cap{display:none}
+
+.av-rack-page #mixtape-shelf-row .case{position:relative;display:block;width:46px;height:112px;flex:0 0 46px;padding:0;border:0;border-radius:3px;overflow:hidden;cursor:pointer;background:linear-gradient(90deg,rgba(255,255,255,.26),rgba(0,0,0,.18) 52%,rgba(255,255,255,.08)),linear-gradient(180deg,var(--case-a,#c84326),var(--case-b,#7d2818));box-shadow:inset 0 0 0 1px rgba(0,0,0,.42),2px 4px 6px rgba(0,0,0,.24);transition:transform .18s ease,filter .18s ease}
+.av-rack-page #mixtape-shelf-row .case:nth-child(4n+2){--case-a:#237d7d;--case-b:#124c4c}.av-rack-page #mixtape-shelf-row .case:nth-child(4n+3){--case-a:#d2a13d;--case-b:#8a5b13}.av-rack-page #mixtape-shelf-row .case:nth-child(4n+4){--case-a:#51445f;--case-b:#292236}
+.av-rack-page #mixtape-shelf-row .case:hover{transform:translateY(-7px);filter:brightness(1.08);z-index:2}
+.av-rack-page #mixtape-shelf-row .case .cap{position:absolute;left:1px;right:1px;height:7px;background:rgba(0,0,0,.22);z-index:1}
+.av-rack-page #mixtape-shelf-row .case .cap.top{top:2px}.av-rack-page #mixtape-shelf-row .case .cap.bot{bottom:2px}
+.av-rack-page #mixtape-shelf-row .case .paper{position:absolute;inset:11px 3px;background:#f0e8d7;color:#29251e;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+.av-rack-page #mixtape-shelf-row .case .pb{height:8px;width:100%;flex:0 0 8px;border-bottom:2px solid var(--case-b,#7d2818)}
+.av-rack-page #mixtape-shelf-row .case .st{display:block;writing-mode:vertical-rl;transform:rotate(180deg);font:700 9px/1.1 'Radio Canada',sans-serif;letter-spacing:.2px;padding:3px 1px;max-height:82px;overflow:hidden;text-align:left;color:#29251e}
+.av-rack-page #mixtape-shelf-row .case.is-loaded{outline:2px solid #c84326;outline-offset:2px}
+
+
+/* Mixtape-only rack: upright full-height cassette spines from the supplied redesign. */
+.av-rack-page #mixtape-shelf-row { align-items: flex-end; min-height: 170px; padding: 8px 4px 0; }
+.av-rack-page #mixtape-shelf-row .cassette-case { width: 44px; min-width: 44px; max-width: 44px; height: 240px; flex: 0 0 44px; border: 0; padding: 4px; border-radius: 3px; overflow: hidden; cursor: pointer; background: linear-gradient(90deg,rgba(255,255,255,.24),rgba(16,20,28,.92) 14%,rgba(16,20,28,.92) 86%,rgba(255,255,255,.16)); box-shadow: 2px 0 5px rgba(0,0,0,.7), inset 0 1px 1px rgba(255,255,255,.3); transition: transform 140ms ease, box-shadow 140ms ease; }
+.av-rack-page #mixtape-shelf-row .cassette-case:hover { transform: translateY(-6px); box-shadow: 0 8px 16px rgba(0,0,0,.55), 0 0 12px rgba(0,240,255,.35); }
+.av-rack-page #mixtape-shelf-row .cassette-case.is-loaded { transform: translateY(-8px); outline: 2px solid #00e5ff; outline-offset: 1px; box-shadow: 0 8px 16px rgba(0,0,0,.6), 0 0 14px rgba(0,240,255,.55); }
+.av-rack-page #mixtape-shelf-row .cassette-case .spine-text { color: #f5f7fb; text-shadow: 0 1px 2px #000; font-size: 18px; }
+.av-rack-page #mixtape-shelf-row .cassette-case:focus-visible { outline: 2px solid #00e5ff; outline-offset: 2px; }
+.av-rack-page .spool-rotor.is-spinning { animation: bw-reel-spin 1.2s linear infinite; }
+@keyframes bw-reel-spin { to { transform: rotate(360deg); } }
+@media (max-width: 640px) { .av-rack-page #mixtape-shelf-row .cassette-case { width: 38px; min-width: 38px; max-width: 38px; flex-basis: 38px; } }
+
+/* Tape-specific colour carries from each shelf case onto the cassette label in the deck. */
+.av-rack-page .cassette-label-paper { background: var(--loaded-tape-color, #ff2a85); color: var(--loaded-tape-ink, #160611); }
+.av-rack-page #deck-tape-title { color: var(--loaded-tape-ink, #160611); }
+.av-rack-page #deck-tape-band { background: var(--loaded-tape-color, #ff2a85); color: var(--loaded-tape-ink, #160611); }
+.av-rack-page #deck-side-mark { background: var(--loaded-tape-color, #ff2a85); color: var(--loaded-tape-ink, #160611); }
+
+
+/* Mixtape shelf: scroll horizontally to reach every tape. */
+.av-rack-page .mixtape-shelf-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto !important;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: auto;
+  scrollbar-color: #68778b #dbe2ec;
+}
+.av-rack-page .mixtape-shelf-scroll::-webkit-scrollbar { height: 10px; }
+.av-rack-page .mixtape-shelf-scroll::-webkit-scrollbar-track { background: #dbe2ec; border-radius: 8px; }
+.av-rack-page .mixtape-shelf-scroll::-webkit-scrollbar-thumb { background: #68778b; border: 2px solid #dbe2ec; border-radius: 8px; }
+.av-rack-page #mixtape-shelf-row { width: max-content; min-width: max-content; }
+.av-rack-page #mixtape-shelf-row .spine-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  max-height: 100%;
+  max-width: 2.2em;
+  white-space: normal;
+  overflow: hidden;
+}
+.av-rack-page #mixtape-shelf-row .spine-skull {
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 15px;
+  line-height: 1;
+}
+.av-rack-page #deck-tape-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-height: 2.15em;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: clamp(25px, 3.1vw, 34px);
+  line-height: 1.04;
+}

@@ -1,0 +1,246 @@
+@import url("https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Oswald:wght@500;600&family=Radio+Canada:ital,wght@0,300..700;1,300..700&family=Radio+Canada+Big:wght@400..700&display=swap");
+
+/* ================= BASE / ROOM ================= */
+.mixtape-page, .mixtape-page *{box-sizing:border-box}
+.mixtape-page{min-height:100%;position:relative;isolation:isolate}
+.mixtape-page{
+  font-family:"Radio Canada",system-ui,sans-serif;color:#e9ddc6;overflow-x:hidden;
+  background:
+    radial-gradient(1200px 620px at 50% -120px, rgba(255,166,66,.16), transparent 62%),
+    radial-gradient(900px 520px at 88% 108%, rgba(150,70,25,.12), transparent 60%),
+    radial-gradient(rgba(255,235,200,.028) 1px, transparent 1.5px) 0 0/23px 23px,
+    #17100b;
+}
+.mixtape-page::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
+  background:radial-gradient(120% 90% at 50% 30%, transparent 55%, rgba(0,0,0,.55) 100%);}
+.mixtape-page .fit-wrap{position:relative;max-width:100%;}
+.mixtape-page .stage{width:980px;margin:0 auto;transform-origin:top center;padding:56px 0 40px;position:relative}
+
+/* ================= SHELF UNIT ================= */
+.mixtape-page .shelf-unit{position:relative;width:940px;margin:26px auto 0;border-radius:12px;padding:26px 26px 22px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.10), rgba(0,0,0,.22)),
+    repeating-linear-gradient(90deg,#7c4a24 0 9px,#71411f 9px 15px,#84512a 15px 27px,#6b3d1d 27px 34px);
+  box-shadow:0 24px 40px rgba(0,0,0,.55), inset 0 2px 0 rgba(255,255,255,.18), inset 0 -6px 14px rgba(0,0,0,.35);}
+.mixtape-page .shelf-back{background:linear-gradient(#231510,#180e08);border-radius:8px;padding:8px 10px 0;
+  box-shadow:inset 0 10px 24px rgba(0,0,0,.75), inset 0 -4px 10px rgba(0,0,0,.5)}
+.mixtape-page .cases-row{display:flex;align-items:flex-end;gap:5px;padding:26px 22px 12px;min-height:216px;
+  overflow-x:auto;overscroll-behavior-x:contain;scrollbar-color:#5a3215 rgba(0,0,0,.35)}
+.mixtape-page .cases-row::-webkit-scrollbar{height:9px}
+.mixtape-page .cases-row::-webkit-scrollbar-track{background:rgba(0,0,0,.35);border-radius:5px}
+.mixtape-page .cases-row::-webkit-scrollbar-thumb{background:linear-gradient(#a8703c,#5a3215);border-radius:5px;border:1px solid #3c2415}
+.mixtape-page .plank{position:relative;height:18px;margin:0 -4px;border-radius:3px;
+  background:linear-gradient(#a8703c,#7a4a24 42%,#5a3215);
+  box-shadow:0 8px 12px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.3)}
+
+/* cassette case spines */
+.mixtape-page .case{position:relative;width:30px;height:176px;flex:none;cursor:grab;user-select:none;
+  border-radius:3px;transform-origin:50% 100%;
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.30), rgba(0,0,0,.22) 55%, rgba(255,255,255,.10)),
+    linear-gradient(180deg,var(--cs1),var(--cs2));
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.5), 2px 5px 7px rgba(0,0,0,.45);
+  transition:transform .25s cubic-bezier(.3,1.5,.5,1), filter .3s;
+  transform:rotate(var(--tilt,0deg))}
+.mixtape-page .case:hover{transform:translateY(-16px) rotate(0deg);z-index:9;filter:brightness(1.13)}
+.mixtape-page .case .cap{position:absolute;left:1px;right:1px;height:10px;border-radius:2px;
+  background:linear-gradient(rgba(255,255,255,.42),rgba(255,255,255,.08));
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.3)}
+.mixtape-page .cap.top{top:2px}.mixtape-page .cap.bot{bottom:2px}
+.mixtape-page .case .paper{position:absolute;top:15px;bottom:15px;left:3px;right:3px;background:var(--lb,#f2e9d2);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.22);display:flex;flex-direction:column;align-items:center;overflow:hidden}
+.mixtape-page .paper .pb{position:relative;width:100%;height:16px;flex:none}
+.mixtape-page .paper .pb u{position:absolute;left:0;right:0;bottom:0;height:4px;display:block}
+.mixtape-page .paper .st{flex:1;display:block;writing-mode:vertical-rl;line-height:1.15;letter-spacing:1px;
+  font-family:"Permanent Marker";margin-top:4px;padding:2px 0;text-align:center;overflow:hidden;max-width:100%}
+.mixtape-page .case.empty{filter:saturate(.45) brightness(.7)}
+.mixtape-page .case.empty:hover{filter:saturate(.45) brightness(.82)}
+
+/* ================= CASSETTE TAPE ================= */
+.mixtape-page .tape{position:relative;width:var(--tw,150px);aspect-ratio:100/64;cursor:grab;user-select:none;
+  filter:drop-shadow(0 9px 7px rgba(0,0,0,.5));transition:transform .28s cubic-bezier(.3,1.4,.5,1), opacity .3s}
+.mixtape-page .tape .shell{position:absolute;inset:0;border-radius:7px;
+  background:
+    linear-gradient(160deg, rgba(255,255,255,.30), rgba(255,255,255,0) 32%),
+    linear-gradient(180deg, var(--s1), var(--s2) 55%, var(--s3));
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.6), inset 0 -3px 6px rgba(0,0,0,.4), inset 0 2px 3px rgba(255,255,255,.16)}
+.mixtape-page .screw{position:absolute;width:5px;height:5px;border-radius:50%;z-index:4;
+  background:radial-gradient(circle at 35% 30%,#d8d3c8,#57534b 72%);box-shadow:inset 0 -1px 1px rgba(0,0,0,.8)}
+.mixtape-page .sc1{left:4px;top:4px}.mixtape-page .sc2{right:4px;top:4px}.mixtape-page .sc3{left:4px;bottom:4px}.mixtape-page .sc4{right:4px;bottom:4px}
+.mixtape-page .toplabel{position:absolute;left:6%;right:6%;top:6.5%;height:21.5%;display:flex;z-index:2;overflow:hidden;
+  background:linear-gradient(#efecdf,#e4e0d1);border-radius:2px;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.4), 0 1px 0 rgba(255,255,255,.1)}
+.mixtape-page .sidebox{flex:none;width:13%;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(#1b1b1e,#101013);font:600 calc(var(--tw)*.105)/1 "Oswald"}
+.mixtape-page .write{position:relative;flex:1;display:flex;align-items:center;justify-content:center;padding:0 4%;
+  background:linear-gradient(180deg,transparent 0 56%, rgba(90,110,150,.38) 56% calc(56% + 1px), transparent calc(56% + 1px))}
+.mixtape-page .ttl{font-family:"Permanent Marker";color:var(--ink,#26303a);line-height:.95;text-align:center;
+  transform:rotate(-.8deg);overflow:hidden}
+.mixtape-page .code{position:absolute;right:2.5%;bottom:5%;font:500 calc(var(--tw)*.033)/1 "Oswald";color:#8a877c;letter-spacing:.5px}
+.mixtape-page .panel{position:absolute;left:7%;right:7%;top:32%;height:26%;z-index:2;border-radius:3px;
+  background:
+    repeating-linear-gradient(180deg, rgba(255,255,255,.05) 0 1px, rgba(0,0,0,.06) 1px 2px, transparent 2px 4px),
+    linear-gradient(#2a2a2c,#1c1c1e 60%,#232325);
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.8), inset 0 0 0 1px rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.07)}
+.mixtape-page .hubhole{position:absolute;top:50%;transform:translateY(-50%);width:13.5%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,#000 0 62%, #101010 63% 78%, #050505 79%);
+  box-shadow:inset 0 0 4px #000, 0 1px 0 rgba(255,255,255,.06);
+  display:flex;align-items:center;justify-content:center}
+.mixtape-page .hubhole.l{left:18.5%}.mixtape-page .hubhole.r{right:18.5%}
+.mixtape-page .hub{width:76%;height:76%;border-radius:50%;
+  background:
+    radial-gradient(circle at 38% 32%, rgba(255,255,255,.75), rgba(255,255,255,0) 45%),
+    radial-gradient(circle, #d7d6d2 0 34%, rgba(0,0,0,0) 35%),
+    repeating-conic-gradient(from 4deg, #e6e5e1 0 44deg, #a9a8a4 44deg 60deg);
+  box-shadow:0 0 0 1px #6f6e6a, inset 0 -2px 4px rgba(0,0,0,.35)}
+.mixtape-page .glass{position:absolute;left:36%;right:36%;top:9%;bottom:9%;border-radius:2px;overflow:hidden;
+  background:linear-gradient(180deg,#c9c6bd,#a5a29a 55%,#8d8a83);
+  box-shadow:inset 0 0 0 1px #0a0a0a, inset 0 3px 8px rgba(0,0,0,.55)}
+.mixtape-page .packL, .mixtape-page .packR{position:absolute;top:0;bottom:0;box-shadow:inset 0 0 6px rgba(0,0,0,.6)}
+.mixtape-page .packL{left:0;background:
+   repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 1px, transparent 1px 3px),
+   linear-gradient(90deg,#2e1c0e,#4c2f18 55%,#3a2412)}
+.mixtape-page .packR{right:0;background:
+   repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 1px, transparent 1px 3px),
+   linear-gradient(270deg,#2e1c0e,#4c2f18 55%,#3a2412)}
+.mixtape-page .teeth{position:absolute;left:50%;top:16%;bottom:16%;width:16%;transform:translateX(-50%);opacity:.85;
+  background:repeating-linear-gradient(90deg, rgba(216,178,72,.9) 0 2px, transparent 2px 6px)}
+.mixtape-page .teeth::after{content:"";position:absolute;left:50%;top:-8%;bottom:-8%;width:1px;background:rgba(230,200,110,.9)}
+.mixtape-page .glass::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.22) 48%,rgba(255,255,255,.05) 56%,transparent 62%)}
+.mixtape-page .brandband{position:absolute;left:6%;right:6%;top:61%;height:12%;z-index:2;border-radius:2px;
+  background:linear-gradient(#191919,#0e0e0e);box-shadow:inset 0 0 0 1px rgba(0,0,0,.7), 0 1px 0 rgba(255,255,255,.08);
+  display:flex;align-items:center;gap:4%;padding:0 3%}
+.mixtape-page .bname{font-family:"Permanent Marker";font-size:calc(var(--tw)*.052);transform:skewX(-6deg);
+  white-space:nowrap;overflow:hidden}
+.mixtape-page .bnum{margin-left:auto;font:italic 600 calc(var(--tw)*.06)/1 "Oswald";letter-spacing:1px}
+.mixtape-page .blogo{flex:none;width:calc(var(--tw)*.06);aspect-ratio:1;border-radius:1px;
+  background:radial-gradient(circle, var(--lg) 0 18%, #f2f0ea 19% 34%, var(--lg) 35% 48%, #f2f0ea 49%)}
+.mixtape-page .jaw{position:absolute;left:14%;right:14%;top:76%;height:24%;z-index:1;
+  clip-path:polygon(6% 0,94% 0,100% 100%,0 100%);
+  background:
+    radial-gradient(circle at 22% 62%, #0a0a0b 0 7%, transparent 8%),
+    radial-gradient(circle at 34% 62%, #0a0a0b 0 7%, transparent 8%),
+    radial-gradient(circle at 66% 62%, #0a0a0b 0 7%, transparent 8%),
+    radial-gradient(circle at 78% 62%, #0a0a0b 0 7%, transparent 8%),
+    linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.15)), var(--s2)}
+.mixtape-page .arrow{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:9%;height:34%;
+  clip-path:polygon(0 0,100% 50%,0 100%);background:rgba(0,0,0,.55)}
+.mixtape-page .sidedigit{position:absolute;bottom:4.5%;font:600 calc(var(--tw)*.125)/1 "Oswald";color:var(--print);z-index:1}
+.mixtape-page .sidedigit.l{left:6.5%}.mixtape-page .sidedigit.r{right:6.5%}
+.mixtape-page .sheen{position:absolute;inset:0;border-radius:7px;z-index:5;pointer-events:none;
+  background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.15) 46%,rgba(255,255,255,.02) 54%,transparent 60%)}
+
+/* ================= DECK (Radio Canada / Radio Canada Big) ================= */
+.mixtape-page .deck-wrap{width:940px;margin:34px auto 0;position:relative;filter:drop-shadow(0 26px 22px rgba(0,0,0,.55))}
+.mixtape-page .deck{position:relative;border-radius:10px;padding:16px 52px 20px;
+  background:
+    repeating-linear-gradient(180deg, rgba(255,255,255,.055) 0 1px, rgba(0,0,0,.05) 1px 2px),
+    linear-gradient(180deg,#e4e2dc,#c2c0ba 10%,#cfcdc7 55%,#9e9c96);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.6), inset 0 -8px 16px rgba(0,0,0,.28), 0 0 0 1px #55534e}
+.mixtape-page .cheek{position:absolute;left:0;top:2px;bottom:2px;width:26px;border-radius:8px 0 0 8px;
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.14), rgba(0,0,0,.3)),
+    repeating-linear-gradient(0deg,#7c4a24 0 8px,#6e4020 8px 13px,#835029 13px 24px,#69401f 24px 31px)}
+.mixtape-page .cheek.r{right:0;left:auto;border-radius:0 8px 8px 0;background:
+    linear-gradient(270deg, rgba(255,255,255,.14), rgba(0,0,0,.3)),
+    repeating-linear-gradient(0deg,#7c4a24 0 8px,#6e4020 8px 13px,#835029 13px 24px,#69401f 24px 31px)}
+.mixtape-page .eng{font:600 9px "Radio Canada";letter-spacing:1.8px;color:#4c463d;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+
+.mixtape-page .deck-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px}
+.mixtape-page .brand b{font:700 22px "Radio Canada Big";letter-spacing:3px;color:#37332b;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.mixtape-page .brand span{display:block;font:500 10px "Radio Canada";letter-spacing:3px;color:#5c564b;margin-top:1px}
+.mixtape-page .pwr{display:flex;align-items:center;gap:9px}
+.mixtape-page .rocker{width:42px;height:22px;border-radius:4px;border:1px solid #141414;cursor:pointer;
+  background:linear-gradient(#2c2c2e,#101012);box-shadow:inset 0 2px 4px rgba(0,0,0,.8), 0 1px 0 rgba(255,255,255,.35);
+  position:relative}
+.mixtape-page .rocker::after{content:"ON";position:absolute;left:4px;top:3px;width:16px;height:14px;border-radius:2px;
+  background:linear-gradient(#4b4b4f,#2a2a2d);font:700 7px "Radio Canada";color:#d8b46a;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 1px 2px rgba(0,0,0,.6)}
+.mixtape-page .deck.off .rocker::after{content:"OFF";left:auto;right:4px;color:#777}
+.mixtape-page .led{width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9a8a,#c1272d 60%,#5e0f13);
+  box-shadow:0 0 7px rgba(255,60,40,.9);transition:.2s}
+.mixtape-page .deck.off .led{background:#3c2a2a;box-shadow:none}
+
+.mixtape-page .deck-main{display:flex;gap:24px;align-items:stretch}
+
+/* door */
+.mixtape-page .doorzone{position:relative;flex:none;width:360px;height:258px;perspective:1100px}
+.mixtape-page .door{position:absolute;inset:0;border-radius:9px;transform-origin:50% 100%;
+  transition:transform .38s cubic-bezier(.5,1.3,.5,1);
+  background:repeating-linear-gradient(180deg, rgba(255,255,255,.05) 0 1px, rgba(0,0,0,.06) 1px 2px),
+             linear-gradient(180deg,#3c3c40,#26262a 50%,#1b1b1e);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), inset 0 -3px 8px rgba(0,0,0,.6), 0 4px 10px rgba(0,0,0,.5)}
+.mixtape-page .deck.door-open .door{transform:rotateX(-62deg)}
+.mixtape-page .dwin{position:absolute;left:22px;right:22px;top:20px;bottom:30px;border-radius:8px;overflow:hidden;
+  background:linear-gradient(#0a0c0e,#14181b 70%,#0c0e10);
+  box-shadow:inset 0 6px 18px #000, inset 0 0 0 2px #0a0a0b, 0 1px 0 rgba(255,255,255,.14);
+  display:flex;align-items:center;justify-content:center}
+.mixtape-page .dwin::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(112deg,transparent 38%,rgba(255,255,255,.11) 45%,rgba(255,255,255,.02) 56%,transparent 62%)}
+.mixtape-page .door .dscrew{position:absolute;width:7px;height:7px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#b9b4a9,#3f3c36 72%);box-shadow:inset 0 -1px 1px #000}
+.mixtape-page .door .grip{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:70px;height:8px;border-radius:4px;
+  background:linear-gradient(#0c0c0d,#2e2e31);box-shadow:inset 0 2px 3px #000}
+.mixtape-page .door .dbrand{position:absolute;top:6px;left:50%;transform:translateX(-50%);
+  font:600 8px "Radio Canada";letter-spacing:3px;color:#8d897f}
+.mixtape-page #glassSlot{width:300px;height:192px;position:relative}
+.mixtape-page #glassSlot .tape{animation:dropIn .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes dropIn{0%{transform:translateY(-16px) scale(1.05);opacity:.4}100%{transform:none;opacity:1}}
+.mixtape-page .door-note{position:absolute;left:0;right:0;bottom:-18px;text-align:center}
+
+/* right panels */
+.mixtape-page .panels{flex:1;display:flex;flex-direction:column;gap:14px;min-width:0}
+.mixtape-page .vfd{flex:1;min-width:0;border-radius:6px;border:3px solid #101010;padding:8px 14px 9px;position:relative;overflow:hidden;
+  background:linear-gradient(#100c06,#1b1309);box-shadow:inset 0 3px 10px #000, 0 1px 0 rgba(255,255,255,.3);
+  font-family:"Radio Canada";color:#ffb35c;text-shadow:0 0 8px rgba(255,140,30,.6)}
+.mixtape-page .vfd::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, transparent 1px 3px)}
+.mixtape-page .vfd-title{font:600 20px/24px "Radio Canada Big";white-space:nowrap;overflow:hidden;height:24px;letter-spacing:1px}
+.mixtape-page .vfd-title.scroll span{display:inline-block;animation:marq var(--mdur,9s) linear infinite}
+@keyframes marq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.mixtape-page .vfd-row{display:flex;justify-content:space-between;font:500 15px/19px "Radio Canada";letter-spacing:1px;opacity:.95;height:19px}
+.mixtape-page .deck.off .vfd{color:#3a2f20;text-shadow:none}
+
+.mixtape-page .panel-mid{display:flex;gap:18px;align-items:stretch;flex:1}
+.mixtape-page .vu{position:relative;width:242px;flex:none;border-radius:7px;border:4px solid #1d1b18;overflow:hidden;
+  background:linear-gradient(#f7ecd2,#e6d5ae);box-shadow:inset 0 0 14px rgba(90,60,20,.35), 0 1px 0 rgba(255,255,255,.3)}
+.mixtape-page .vu svg{display:block;width:100%;height:100%}
+.mixtape-page .vu .vglass{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.28) 47%,rgba(255,255,255,.06) 58%,transparent 65%)}
+.mixtape-page .vu .needle{transform-origin:80px 92px}
+.mixtape-page .vu .tag{position:absolute;left:8px;bottom:5px}
+.mixtape-page .peak{position:absolute;right:8px;bottom:7px;width:7px;height:7px;border-radius:50%;background:#4a1512;transition:.05s}
+.mixtape-page .peak.hot{background:radial-gradient(circle at 35% 30%,#ffb0a0,#e5372b);box-shadow:0 0 8px rgba(255,60,40,.9)}
+.mixtape-page .ctlcol{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;min-width:0}
+.mixtape-page .faderbox{display:flex;align-items:center;gap:9px}
+.mixtape-page input[type=range]{-webkit-appearance:none;appearance:none;width:150px;height:6px;border-radius:3px;outline:none;cursor:pointer;
+  background:linear-gradient(#0e0e0f,#2c2c2e);box-shadow:inset 0 2px 4px #000, 0 1px 0 rgba(255,255,255,.35)}
+.mixtape-page input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:28px;border-radius:3px;
+  background:linear-gradient(#efede7,#a9a69e 50%,#d6d3cc);box-shadow:0 2px 4px rgba(0,0,0,.6), inset 0 0 0 1px #55534d}
+.mixtape-page input[type=range]::-moz-range-thumb{width:15px;height:28px;border-radius:3px;border:1px solid #55534d;
+  background:linear-gradient(#efede7,#a9a69e 50%,#d6d3cc);box-shadow:0 2px 4px rgba(0,0,0,.6)}
+.mixtape-page .phonesbox{display:flex;align-items:center;gap:9px}
+.mixtape-page .jack{width:17px;height:17px;border-radius:50%;background:radial-gradient(circle,#000 0 34%,#3a3a3e 36% 62%,#141416 64%);
+  box-shadow:0 1px 0 rgba(255,255,255,.35), inset 0 0 0 2px #55534e}
+.mixtape-page .panel-bot{display:flex;justify-content:flex-end}
+.mixtape-page .modeltxt{text-align:right}
+.mixtape-page .modeltxt b{font:700 13px "Radio Canada Big";letter-spacing:2px;color:#3c382f;display:block}
+
+/* transport keys */
+.mixtape-page .transport{display:flex;gap:14px;justify-content:center;margin-top:18px}
+.mixtape-page .key{width:96px;height:58px;border-radius:6px;border:1px solid #0a0a0a;cursor:pointer;position:relative;
+  background:linear-gradient(180deg,#3d3d40,#232325 45%,#141415);
+  box-shadow:0 6px 0 #0c0c0d, 0 9px 10px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.2);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  transition:transform .07s, box-shadow .07s, filter .15s}
+.mixtape-page .key svg{width:22px;height:15px;fill:#d9b06a}
+.mixtape-page .key span{font:600 9px "Radio Canada";letter-spacing:2.5px;color:#938d80}
+.mixtape-page .key:hover{filter:brightness(1.22)}
+.mixtape-page .key:active, .mixtape-page .key.latched{transform:translateY(5px);box-shadow:0 1px 0 #0c0c0d, inset 0 3px 7px rgba(0,0,0,.7)}
+.mixtape-page .key.latched svg{fill:#ffbd63;filter:drop-shadow(0 0 5px rgba(255,150,40,.9))}
+.mixtape-page .deck.off .key{pointer-events:none;filter:grayscale(.4) brightness(.8)}
+
+/* flying tape must override .tape transitions — keep after .tape rule */
+.mixtape-page .fly-clone{position:fixed;z-index:120;pointer-events:none;transform-origin:0 0;
+  transition:transform .72s cubic-bezier(.62,.04,.32,1);filter:drop-shadow(0 22px 18px rgba(0,0,0,.6))}
