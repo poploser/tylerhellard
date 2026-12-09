@@ -1,0 +1,22 @@
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap");
+
+.site-main--high-scores{max-width:calc((var(--max-width) - var(--gutter)) * .6667 + var(--page-margin) * 2)}
+.high-scores-page{gap:24px;margin:0 0 48px}
+.high-scores-intro{width:100%;border-bottom:1px solid #d4d4d8;padding:32px 0;margin:0 0 8px;text-align:center}
+.high-scores-page__title{display:inline-block;max-width:max-content;margin:0;padding:4px 8px;background:#EA1889;color:#fff;font:700 20px/1.25 var(--heading-font);text-transform:uppercase}
+.high-scores-page__content{max-width:none}
+.high-scores-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+.high-score-card{--score-accent:#EA1889;position:relative;display:flex;min-width:0;min-height:190px;flex-direction:column;align-items:center;justify-content:center;gap:18px;overflow:hidden;padding:26px 20px 24px;border:2px solid #000;background:#fff;text-align:center;box-shadow:7px 7px 0 var(--score-accent);isolation:isolate}
+.high-score-card:nth-child(5n+1){--score-accent:#EA1889;background:#fff0f8}
+.high-score-card:nth-child(5n+2){--score-accent:#FE5C00;background:#fff2e9}
+.high-score-card:nth-child(5n+3){--score-accent:#33DDFF;background:#eafcff}
+.high-score-card:nth-child(5n+4){--score-accent:#43E608;background:#f1ffe9}
+.high-score-card:nth-child(5n){--score-accent:#FED600;background:#fffbe3}
+.high-score-card__game{width:100%;margin:0;color:#000;font:700 19px/1.25 var(--heading-font);letter-spacing:.02em;text-transform:uppercase;overflow-wrap:anywhere}
+.high-score-card__score{max-width:100%;margin:0;color:#000;font-family:"Press Start 2P",monospace;font-size:clamp(10px,1.2vw,18px);line-height:1.8;white-space:nowrap;overflow-wrap:normal;word-break:normal;text-shadow:2px 2px 0 #fff}
+.high-score-card__note{margin:0;color:#333;font-size:15px;font-weight:700;line-height:1.4}
+@media(max-width:900px){.high-scores-board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.high-scores-board{grid-template-columns:1fr;gap:20px}.high-score-card{min-height:160px;padding:24px 18px}.high-score-card__score{font-size:clamp(9px,3vw,16px)}}
+
+/* Keep the High Scores title on the same top baseline as the All Posts masthead. */
+.high-scores-intro { padding-top: 0; padding-bottom: 32px; }
