@@ -3,12 +3,34 @@
     <title>Pop Loser</title>
     <link href="https://tylerhellard.com/feed.xml" rel="self" />
     <link href="https://tylerhellard.com" />
-    <updated>2026-12-04T09:31:30-06:00</updated>
+    <updated>2026-12-09T14:20:15-06:00</updated>
     <author>
         <name>Tyler Hellard</name>
     </author>
     <id>https://tylerhellard.com</id>
 
+    <entry>
+        <title>🔗 Links / #music</title>
+        <author>
+            <name>Tyler Hellard</name>
+        </author>
+        <link href="https://tylerhellard.com/poploser/the-cat-rave-selector/"/>
+        <id>https://tylerhellard.com/poploser/the-cat-rave-selector/</id>
+            <category term="music"/>
+            <category term="links"/>
+
+        <updated>2026-12-09T08:04:00-06:00</updated>
+            <summary type="html">
+                <![CDATA[
+                    🎧 The Cat Rave Selector. I hadn’t noticed the (now quite old) trend of DJs playing to web cams. It’s odd, but also kind of designed not to be watched at all. / Citizen DJ. / Attention K-Mart Shoppers, an archive of in-store tapes.
+                ]]>
+            </summary>
+        <content type="html">
+            <![CDATA[
+                <p>🎧 The Cat Rave <a href="https://thecatrave.com/selector">Selector</a>. I hadn’t noticed the (now quite old) trend of DJs playing to web cams. It’s odd, but also kind of designed not to be watched at all. / <a href="https://citizen-dj.labs.loc.gov/">Citizen DJ</a>. / <a href="https://www.attentionshoppers.net/">Attention K-Mart Shoppers</a>, an archive of in-store tapes. </p>
+            ]]>
+        </content>
+    </entry>
     <entry>
         <title>🔗 The Enduring Lesson of the Exploding Whale</title>
         <author>
