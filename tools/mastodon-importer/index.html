@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mastodon → Publii importer</title>
+<style>
+:root{color-scheme:light;--pink:#ff35b8;--orange:#fe5c00;--ink:#171717;--line:#d8d8d8}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#111;color:#fff;padding:22px max(20px,calc((100% - 920px)/2));border-bottom:5px solid var(--pink)}
+h1{font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.1;margin:0;text-transform:uppercase;letter-spacing:.02em}
+header p{margin:8px 0 0;color:#ddd}
+main{max-width:920px;margin:32px auto;padding:0 20px 60px}
+h2{font-size:1.15rem;text-transform:uppercase;margin:0 0 14px;border-bottom:2px solid var(--pink);padding-bottom:7px}
+.panel{border:1px solid var(--line);padding:20px;margin:0 0 24px}
+label{display:block;font-weight:700;margin:0 0 6px}
+input[type=url],input[type=date]{width:100%;padding:11px;border:1px solid #999;border-radius:0;font:inherit;background:#fff}
+.field{margin:0 0 16px}
+button,.download{appearance:none;border:0;background:var(--pink);color:#111;padding:12px 18px;font:700 15px/1.2 inherit;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.download:hover{background:var(--orange)}button:disabled{opacity:.5;cursor:wait}
+.note{font-size:.9rem;color:#555}.status{margin:14px 0;padding:10px 12px;background:#f3f3f3;white-space:pre-wrap}
+.summary{display:flex;gap:20px;flex-wrap:wrap;font-weight:700;margin:12px 0}
+.list{border-top:1px solid var(--line)}
+.post{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.post input{margin-top:5px;width:18px;height:18px;accent-color:var(--pink)}
+.post time{font-size:.82rem;color:#666}
+.post-content{overflow-wrap:anywhere}.post-content img{max-width:110px;max-height:90px;object-fit:cover;margin:8px 8px 0 0}
+.post-content p{margin:6px 0}.post-content a{color:#5141a5}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.hidden{display:none!important}
+@media(max-width:560px){main{margin-top:20px}.panel{padding:15px}.post{gap:8px}}
+</style>
+</head>
+<body>
+<header><h1>Mastodon → Publii</h1><p>Turn your public Mastodon posts into editable Publii posts.</p></header>
+<main>
+<section class="panel">
+<h2>1. Choose what to import</h2>
+<div class="field"><label for="profile">Mastodon profile URL</label><input id="profile" type="url" value="https://mstdn.ca/@poploser" placeholder="https://mstdn.ca/@yourname" required></div>
+<div class="field"><label for="since">Import posts from this date onward</label><input id="since" type="date" required><div class="note">Choose the day after your previous import ended. Posts on this date are included.</div></div>
+<button id="fetch">Fetch posts</button>
+<div id="status" class="status" role="status" aria-live="polite">Enter a starting date, then fetch your posts.</div>
+</section>
+<section id="review" class="panel hidden">
+<h2>2. Review posts</h2>
+<div id="summary" class="summary"></div>
+<p class="note">Everything is selected by default. Uncheck anything you don't want. Posts are shown newest first; their original dates are retained in the export.</p>
+<div class="actions"><button id="all">Select all</button><button id="none">Select none</button></div>
+<div id="posts" class="list"></div>
+<div class="actions"><button id="export">Download Publii WXR file</button></div>
+<p class="note">The export includes text and inline images, the original post date, the <code>toot</code> tag, and a small link to the original Mastodon post. It does not set featured images.</p>
+</section>
+<section class="panel">
+<h2>3. Import into Publii</h2>
+<p>In Publii, open <strong>Tools → WordPress Importer</strong> and select the downloaded XML file. The imported entries become normal editable posts.</p>
+<p class="note">This tool runs in your browser. It does not ask for your Mastodon password or send your posts to a third-party server. It can fetch posts available through your public Mastodon profile; private/followers-only posts are not available through this public method.</p>
+</section>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  let fetchedPosts = [];
+  const setStatus = message => { $('status').textContent = message; };
+  const profileParts = value => {
+    let url;
+    try { url = new URL(value); } catch { throw new Error('Enter a valid Mastodon profile URL.'); }
+    const match = url.pathname.match(/^\/@?([^/]+)/);
+    if (!match) throw new Error('I could not read an account name from that profile URL.');
+    return { origin: url.origin, acct: decodeURIComponent(match[1]) + '@' + url.hostname };
+  };
+  const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const localDate = iso => new Date(iso).toLocaleDateString('en-CA', {year:'numeric',month:'long',day:'numeric'});
+  const dateInput = iso => new Date(iso).toISOString().slice(0,10);
+  const isSelected = post => $('posts').querySelector('[data-id="' + CSS.escape(post.id) + '"]')?.checked ?? true;
+
+  async function fetchPosts() {
+    $('fetch').disabled = true;
+    $('review').classList.add('hidden');
+    fetchedPosts = [];
+    try {
+      const startValue = $('since').value;
+      if (!startValue) throw new Error('Choose the earliest date to import.');
+      const start = new Date(startValue + 'T00:00:00');
+      const {origin, acct} = profileParts($('profile').value.trim());
+      setStatus('Looking up the Mastodon account…');
+      const accountResponse = await fetch(origin + '/api/v1/accounts/lookup?acct=' + encodeURIComponent(acct));
+      if (!accountResponse.ok) throw new Error('Mastodon could not find that account (HTTP ' + accountResponse.status + '). Check the profile URL.');
+      const account = await accountResponse.json();
+      let maxId = null, done = false, pageCount = 0;
+      while (!done) {
+        const params = new URLSearchParams({limit:'40',exclude_replies:'true',exclude_reblogs:'true'});
+        if (maxId) params.set('max_id', maxId);
+        setStatus('Fetching posts… ' + fetchedPosts.length + ' found so far.');
+        const response = await fetch(origin + '/api/v1/accounts/' + encodeURIComponent(account.id) + '/statuses?' + params);
+        if (!response.ok) throw new Error('Mastodon returned HTTP ' + response.status + ' while fetching posts.');
+        const page = await response.json();
+        pageCount++;
+        if (!page.length) break;
+        for (const status of page) {
+          if (status.in_reply_to_id || status.reblog) continue;
+          const created = new Date(status.created_at);
+          if (created >= start) fetchedPosts.push(status);
+          else done = true;
+        }
+        maxId = page[page.length - 1].id;
+        if (page.length < 40) done = true;
+        if (pageCount > 500) throw new Error('Stopped after 500 pages as a safety limit. Try a later start date.');
+      }
+      fetchedPosts.sort((a,b) => new Date(b.created_at) - new Date(a.created_at));
+      renderPosts();
+      $('review').classList.remove('hidden');
+      if (!fetchedPosts.length) setStatus('No original posts found on or after ' + startValue + '. Check the date and profile.');
+      else setStatus('Finished. ' + fetchedPosts.length + ' original posts are ready to review.');
+    } catch (error) {
+      setStatus(error.message || 'Something went wrong while fetching posts.');
+    } finally {
+      $('fetch').disabled = false;
+    }
+  }
+
+  function renderPosts() {
+    $('summary').textContent = fetchedPosts.length
+      ? fetchedPosts.length + ' posts · newest ' + localDate(fetchedPosts[0].created_at) + ' · oldest ' + localDate(fetchedPosts[fetchedPosts.length-1].created_at)
+      : '0 posts found';
+    $('posts').innerHTML = fetchedPosts.map(post => {
+      const text = post.spoiler_text ? '<p><strong>Content warning: ' + escapeHtml(post.spoiler_text) + '</strong></p>' : '';
+      const media = (post.media_attachments || []).filter(m => m.type === 'image').map(m => '<img src="' + escapeHtml(m.preview_url || m.url) + '" alt="' + escapeHtml(m.description || '') + '">').join('');
+      return '<article class="post"><input type="checkbox" checked aria-label="Include post" data-id="' + escapeHtml(post.id) + '"><div><time>' + escapeHtml(new Date(post.created_at).toLocaleString()) + '</time><div class="post-content">' + text + (post.content || '<p><em>(No text)</em></p>') + media + '</div></div></article>';
+    }).join('');
+  }
+
+  function cdata(value) { return '<![CDATA[' + String(value).replace(/]]>/g, ']]]]><![CDATA[>') + ']]>'; }
+  function xmlText(value) { return escapeHtml(value); }
+  function makeWxr(posts) {
+    const now = new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');
+    const items = posts.map((post, index) => {
+      const date = new Date(post.created_at);
+      const mysql = date.toISOString().slice(0,19).replace('T',' ');
+      const title = 'Tooted on ' + localDate(post.created_at);
+      const mediaHtml = (post.media_attachments || []).filter(m => m.type === 'image').map(m =>
+        '<p><img src="' + escapeHtml(m.url || m.preview_url) + '" alt="' + escapeHtml(m.description || '') + '"></p>'
+      ).join('');
+      const warning = post.spoiler_text ? '<p><strong>Content warning: ' + escapeHtml(post.spoiler_text) + '</strong></p>' : '';
+      const source = '<p class="toot-source"><small><a href="' + escapeHtml(post.url) + '">mstdn.ca</a></small></p>';
+      const html = warning + (post.content || '') + mediaHtml + source;
+      const slug = 'mastodon-' + post.id;
+      return '<item>\n<title>' + xmlText(title) + '</title>\n<link>' + xmlText(post.url) + '</link>\n<pubDate>' + date.toUTCString() + '</pubDate>\n<dc:creator>admin</dc:creator>\n<guid isPermaLink="false">' + xmlText(post.url) + '</guid>\n<description></description>\n<content:encoded>' + cdata(html) + '</content:encoded>\n<excerpt:encoded>' + cdata('') + '</excerpt:encoded>\n<wp:post_id>' + (index + 1) + '</wp:post_id>\n<wp:post_date>' + mysql + '</wp:post_date>\n<wp:post_date_gmt>' + mysql + '</wp:post_date_gmt>\n<wp:comment_status>closed</wp:comment_status>\n<wp:ping_status>closed</wp:ping_status>\n<wp:post_name>' + slug + '</wp:post_name>\n<wp:status>publish</wp:status>\n<wp:post_parent>0</wp:post_parent>\n<wp:menu_order>0</wp:menu_order>\n<wp:post_type>post</wp:post_type>\n<wp:is_sticky>0</wp:is_sticky>\n<category domain="post_tag" nicename="toot">' + cdata('toot') + '</category>\n</item>';
+    }).join('\n');
+    return '<?xml version="1.0" encoding="UTF-8" ?>\n' +
+      '<rss version="2.0" xmlns:excerpt="http://wordpress.org/export/1.2/excerpt/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:wfw="http://wellformedweb.org/CommentAPI/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:wp="http://wordpress.org/export/1.2/">\n<channel>\n<title>Pop Loser Mastodon archive</title>\n<link>' + xmlText($('profile').value.trim()) + '</link>\n<description>Mastodon posts imported into Publii</description>\n<pubDate>' + new Date().toUTCString() + '</pubDate>\n<language>en-CA</language>\n<wp:wxr_version>1.2</wp:wxr_version>\n<wp:base_site_url>' + xmlText($('profile').value.trim()) + '</wp:base_site_url>\n<wp:base_blog_url>' + xmlText($('profile').value.trim()) + '</wp:base_blog_url>\n' + items + '\n</channel>\n</rss>';
+  }
+
+  $('fetch').addEventListener('click', fetchPosts);
+  $('all').addEventListener('click', () => $('posts').querySelectorAll('input[type=checkbox]').forEach(el => el.checked = true));
+  $('none').addEventListener('click', () => $('posts').querySelectorAll('input[type=checkbox]').forEach(el => el.checked = false));
+  $('export').addEventListener('click', () => {
+    const selected = fetchedPosts.filter(post => isSelected(post));
+    if (!selected.length) { setStatus('Select at least one post before exporting.'); return; }
+    const xml = makeWxr(selected);
+    const blob = new Blob([xml], {type:'application/xml;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'mastodon-to-publii-' + dateInput(selected[selected.length-1].created_at) + '-to-' + dateInput(selected[0].created_at) + '.xml';
+    document.body.appendChild(link); link.click(); link.remove(); URL.revokeObjectURL(url);
+    setStatus('Created a WXR export with ' + selected.length + ' selected posts. Import the downloaded XML in Publii → Tools → WordPress Importer.');
+  });
+})();
+</script>
+</body>
+</html>
