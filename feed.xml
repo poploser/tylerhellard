@@ -3,12 +3,63 @@
     <title>Pop Loser</title>
     <link href="https://tylerhellard.com/feed.xml" rel="self" />
     <link href="https://tylerhellard.com" />
-    <updated>2026-12-09T14:22:48-06:00</updated>
+    <updated>2026-12-12T07:40:00-06:00</updated>
     <author>
         <name>Tyler Hellard</name>
     </author>
     <id>https://tylerhellard.com</id>
 
+    <entry>
+        <title>🔗 In Praise of the Dilettante</title>
+        <author>
+            <name>Tyler Hellard</name>
+        </author>
+        <link href="https://tylerhellard.com/poploser/in-praise-of-the-dilettante/"/>
+        <id>https://tylerhellard.com/poploser/in-praise-of-the-dilettante/</id>
+            <category term="productivity"/>
+            <category term="links"/>
+            <category term="culture"/>
+
+        <updated>2026-12-12T07:40:00-06:00</updated>
+            <summary type="html">
+                <![CDATA[
+                    The dilettante is the anti-hero of our hyper-optimized age: It is a life liberated from specialisation, instrumentalisation and meritocratic bean-counting, as well as from a Protestant work ethic that is suspicious of pleasure for pleasure’s sake.
+                ]]>
+            </summary>
+        <content type="html">
+            <![CDATA[
+                <p>The <a href="https://aeon.co/essays/why-the-dilettante-is-the-anti-hero-of-our-over-optimised-age">dilettante</a> is the anti-hero of our hyper-optimized age: </p><blockquote>
+<p>It is a life liberated from specialisation, instrumentalisation and meritocratic bean-counting, as well as from a Protestant work ethic that is suspicious of pleasure for pleasure’s sake.</p></blockquote>
+
+            ]]>
+        </content>
+    </entry>
+    <entry>
+        <title>🔗 What Was the Cybertruck?</title>
+        <author>
+            <name>Tyler Hellard</name>
+        </author>
+        <link href="https://tylerhellard.com/poploser/what-was-the-cybertruck/"/>
+        <id>https://tylerhellard.com/poploser/what-was-the-cybertruck/</id>
+            <category term="longread"/>
+            <category term="links"/>
+            <category term="cybertruck"/>
+            <category term="culture war"/>
+
+        <updated>2026-12-11T07:13:01-06:00</updated>
+            <summary type="html">
+                <![CDATA[
+                    What was the CyberTruck? What the Cybertruck really feels like is a visitor from the front lines of the internet’s culture wars — a sort of hyperobject, impossible to comprehend in its entirety, the three-dimensional form of a four- or five-dimensional entity whose true nature would always elude us, the mere pinkie toe of an enormous and ghastly being that lives everywhere and nowhere.
+                ]]>
+            </summary>
+        <content type="html">
+            <![CDATA[
+                <p>What was the <a href="https://www.nytimes.com/2026/12/01/magazine/cybertruck-elon-musk.html">CyberTruck</a>? </p><blockquote>
+<p>What the Cybertruck really feels like is a visitor from the front lines of the internet’s culture wars — a sort of hyperobject, impossible to comprehend in its entirety, the three-dimensional form of a four- or five-dimensional entity whose true nature would always elude us, the mere pinkie toe of an enormous and ghastly being that lives everywhere and nowhere.</p></blockquote>
+
+            ]]>
+        </content>
+    </entry>
     <entry>
         <title>🔗 Links / #music</title>
         <author>
@@ -79,6 +130,69 @@
         </content>
     </entry>
     <entry>
+        <title>Tooted on November 30, 2026</title>
+        <author>
+            <name>Tyler Hellard</name>
+        </author>
+        <link href="https://tylerhellard.com/poploser/mastodon-117706574937275143/"/>
+        <id>https://tylerhellard.com/poploser/mastodon-117706574937275143/</id>
+            <category term="toot"/>
+
+        <updated>2026-11-30T11:29:58-06:00</updated>
+            <summary type="html">
+                <![CDATA[
+                    The last time I played a GTA game, it was top down and we mostly just tried to run over Hare Krishnas (I wanna say GTA 2?), which is all to say I am old and very confused these days. mstdn.ca
+                ]]>
+            </summary>
+        <content type="html">
+            <![CDATA[
+                <p>The last time I played a GTA game, it was top down and we mostly just tried to run over Hare Krishnas (I wanna say GTA 2?), which is all to say I am old and very confused these days.</p><p class="toot-source"><small><a href="https://tylerhellard.com/poploser/mastodon-117706574937275143/">mstdn.ca</a></small></p>
+            ]]>
+        </content>
+    </entry>
+    <entry>
+        <title>Tooted on November 10, 2026</title>
+        <author>
+            <name>Tyler Hellard</name>
+        </author>
+        <link href="https://tylerhellard.com/poploser/mastodon-117592644985808292/"/>
+        <id>https://tylerhellard.com/poploser/mastodon-117592644985808292/</id>
+            <category term="toot"/>
+
+        <updated>2026-11-10T08:36:05-06:00</updated>
+            <summary type="html">
+                <![CDATA[
+                    Is it already time for another Medium pivot? Man time flies. mstdn.ca
+                ]]>
+            </summary>
+        <content type="html">
+            <![CDATA[
+                <p>Is it already time for another Medium pivot? Man time flies.</p><p class="toot-source"><small><a href="https://tylerhellard.com/poploser/mastodon-117592644985808292/">mstdn.ca</a></small></p>
+            ]]>
+        </content>
+    </entry>
+    <entry>
+        <title>Tooted on November 5, 2026</title>
+        <author>
+            <name>Tyler Hellard</name>
+        </author>
+        <link href="https://tylerhellard.com/poploser/mastodon-117566553667643634/"/>
+        <id>https://tylerhellard.com/poploser/mastodon-117566553667643634/</id>
+            <category term="toot"/>
+
+        <updated>2026-11-05T18:00:43-06:00</updated>
+            <summary type="html">
+                <![CDATA[
+                    I’m still holding out for the iPhone that isn’t rendered useless by a bandaid. mstdn.ca
+                ]]>
+            </summary>
+        <content type="html">
+            <![CDATA[
+                <p>I’m still holding out for the iPhone that isn’t rendered useless by a bandaid.</p><p class="toot-source"><small><a href="https://tylerhellard.com/poploser/mastodon-117566553667643634/">mstdn.ca</a></small></p>
+            ]]>
+        </content>
+    </entry>
+    <entry>
         <title>Softwearing</title>
         <author>
             <name>Tyler Hellard</name>
@@ -134,58 +248,6 @@
 <blockquote>
 <p>“One downstream problem is that, increasingly, people can’t read. This is embarrassing for them—books are still considered cool, somehow, thanks to the same platforms that have distracted us from actually reading them—and distressing to those of us who do it professionally. A result is that literature has become aesthetically conservative.” </p>
 </blockquote>
-            ]]>
-        </content>
-    </entry>
-    <entry>
-        <title>Ode, Snap</title>
-        <author>
-            <name>Tyler Hellard</name>
-        </author>
-        <link href="https://tylerhellard.com/poploser/ode-snap/"/>
-        <id>https://tylerhellard.com/poploser/ode-snap/</id>
-        <media:content url="https://tylerhellard.com/media/posts/8/PLv7n3_sjdi6f.png" medium="image" />
-            <category term="post"/>
-            <category term="photography"/>
-
-        <updated>2026-10-10T07:27:00-06:00</updated>
-            <summary type="html">
-                <![CDATA[
-                        <img src="https://tylerhellard.com/media/posts/8/PLv7n3_sjdi6f.png" alt="" />
-                    I’m not a very good photographer. I tried to change that a few times in my life (as recently as last year, in fact) — I spent too much on a camera and got really into Flickr and hung out with (i.e., tweeted at) creative types who owned nice lenses and had at least a dilettantish interest in taking good pictures — but it didn’t matter, I don’t have a knack for it and I lack the patience and inclination to learn and improve. (More like F-Oh-Just-Stop-Already, amirite?) Last summer, I handed my phone to a stranger and had them take a photo of me with family and friends. When I looked at the photo later, there was a woman passing behind us looking at the camera, as though she were with us, but not, like, with us. It was just odd, so for the first time in my life I tried out that thingy where you use your phone and your finger to erase a person. It took four seconds and worked great and felt… weird. It’s not like photography doesn’t have a rich tradition of dishonesty, but I am concerned we are now spending too much effort creating moments when all we really wanted to do is capture them. So now I’m a “snapshot” guy. There’s an app called Lapse, and it more or less operates like the iPhone version of a disposable camera — features that do more to mimic the spirit of those cameras than force fit analogue features for shits, kicks and giggles. It’s the good kind of nostalgia. (Lapse also seems to have a bit of a history going from simple app, to social photo app, to failed social photo app that burned though tens of millions of dollars, and then, incredibly, instead of just shutting down, they reverted back to the original concept. All of that happened before I found it.) Opens immediately to take photos, stores them behind a button for me to review later (I like that feature a lot, and this button push is a much better implementation of it than Gudak’s wait for three fucking days while we pretend develop your fake film), and does a little voodoo to actually look like proper photograph. Now you’re thinking, “the fuck does ‘proper’ even mean there?” Well, let me tell you: I am 48 years old, which means my sticky years were like 1992 through 1998 or so, so a proper photo looks like it was taken by a Kodak FunSaver — it’s grainy, there might be red eye, and everyone looks a little spooked but also like they are having the best day of their life. Also the date should be stamped on there in an unnecessarily digital-ass font. (Also, I bought my kids each one of these and they are pretty great if you’re in good light.)
-                ]]>
-            </summary>
-        <content type="html">
-            <![CDATA[
-                    <p><img src="https://tylerhellard.com/media/posts/8/PLv7n3_sjdi6f.png" class="type:primaryImage" alt="" /></p>
-                <p>I’m not a very good photographer. I tried to change that a few times in my life (as recently as last year, in fact) — I spent too much on a camera and got really into Flickr and hung out with (i.e., tweeted at) creative types who owned nice lenses and had at least a dilettantish interest in taking good pictures — but it didn’t matter, I don’t have a knack for it and I lack the patience and inclination to learn and improve. (More like F-Oh-Just-Stop-Already, amirite?) </p><p>Last summer, I handed my phone to a stranger and had them take a photo of me with family and friends. When I looked at the photo later, there was a woman passing behind us looking at the camera, as though she were with us, but not, like, <em>with</em> us. It was just odd, so for the first time in my life I tried out that thingy where you use your phone and your finger to erase a person. It took four seconds and worked great and felt… weird. </p><p>It’s not like photography doesn’t have a rich tradition of dishonesty, but I am concerned we are now spending too much effort creating moments when all we really wanted to do is capture them. </p><p>So now I’m a “snapshot” guy. There’s an app called <a href="https://apps.apple.com/ca/app/lapse-disposable-camera/id1636699256">Lapse</a>, and it more or less operates like the iPhone version of a disposable camera — features that do more to mimic the spirit of those cameras than force fit analogue features for shits, kicks and giggles. It’s the <em>good kind</em> of nostalgia. (Lapse also seems to have a bit of a history going from simple app, to social photo app, to failed social photo app that burned though tens of millions of dollars, and then, incredibly, instead of just shutting down, they reverted back to the original concept. All of that happened before I found it.) </p><p>Opens immediately to take photos, stores them behind a button for me to review later (I like that feature a lot, and this button push is a much better implementation of it than Gudak’s <em>wait for three fucking days while we pretend develop your fake film</em>), and does a little voodoo to actually look like proper photograph.</p><p>Now you’re thinking, “the fuck does ‘proper’ even mean there?” Well, let me tell you: I am 48 years old, which means my sticky years were like 1992 through 1998 or so, so a proper photo looks like it was taken by a Kodak FunSaver — it’s grainy, there might be red eye, and everyone looks a little spooked but also like they are having the best day of their life. Also the date should be stamped on there in an unnecessarily digital-ass font. </p><p>(Also, I bought my kids each one of <a href="https://www.kodak.com/en/consumer/product/cameras/digital/charmera-keychain-digital-camera/">these</a> and they are pretty great if you’re in good light.) </p>
-            ]]>
-        </content>
-    </entry>
-    <entry>
-        <title>Don&#x27;t Yuk-Yuk My Yum</title>
-        <author>
-            <name>Tyler Hellard</name>
-        </author>
-        <link href="https://tylerhellard.com/poploser/dont-yuk-yuk-my-yum/"/>
-        <id>https://tylerhellard.com/poploser/dont-yuk-yuk-my-yum/</id>
-        <media:content url="https://tylerhellard.com/media/posts/41/Can.png" medium="image" />
-            <category term="television"/>
-            <category term="post"/>
-
-        <updated>2026-05-28T09:01:00-06:00</updated>
-            <summary type="html">
-                <![CDATA[
-                        <img src="https://tylerhellard.com/media/posts/41/Can.png" alt="" />
-                    I’ve watched the entirety of M∗A∗S∗H (the worst show for those of us who write everything in markdown) about a half dozen times (more for great episodes like “Dear Sigmund,” less for that one episode where BJ cheats on Peg, which I still haven’t forgiven him (or the show’s writers) for), but have only just recently done the complete 11-season run without the laugh track. M∗A∗S∗H has a fraught history with canned laughter. The network wanted it, the people making the show did not, the compromise was using it except during OR scenes. In the UK, the BBC opted to broadcast the show without the laughs (except for one notorious incident where they mistakenly aired the wrong version and had to deal with a number of very British complaints). Klosterman on laugh tracks: Perhaps this seems like a shallow complaint to you. Perhaps you think that railing against canned laughter is like complaining that nuclear detonations are bad for the local bunny population. I don’t care. Go read a vampire novel. To me, laugh tracks are as stupid as we get. […] Cheers will be repeated forever, as will the unseen people guffawing at its barroom banter. And I will always notice this, and it will never become reassuring or quaint. It will always seem stupid, because canned laughter represents the worst qualities of insecure people. Now that I’ve seen the show in its purest form, I will go to the grave insisting it is the only way M∗A∗S∗H can be watched. Cancel your Disney+ until this superior version widely available. I feel as strongly about this as anything and will spend the rest of my days dying on this hill with the zeal of an obsessed and deranged subredditor.
-                ]]>
-            </summary>
-        <content type="html">
-            <![CDATA[
-                    <p><img src="https://tylerhellard.com/media/posts/41/Can.png" class="type:primaryImage" alt="" /></p>
-                <p>I’ve watched the entirety of <em>M∗A∗S∗H</em> (the worst show for those of us who write everything in markdown) about a half dozen times (more for great episodes like “Dear Sigmund,” less for that one episode where BJ cheats on Peg, which I still haven’t forgiven him (or the show’s writers) for), but have only just recently done the complete 11-season run <em>without the laugh track</em>. </p><p><em>M∗A∗S∗H</em> has a <a href="https://www.mashfaq.com/why-did-mash-have-canned-laughter/">fraught history with canned laughter</a>. The network wanted it, the people making the show did not, the compromise was using it except during OR scenes. In the UK, the BBC opted to broadcast the show without the laughs (except for one notorious incident where they mistakenly aired the wrong version and had to deal with a number of very British complaints). </p><p><a href="https://openlibrary.org/works/OL5844635W/Eating_the_dinosaur?edition=key:/books/OL23229770M">Klosterman</a> on laugh tracks: </p><blockquote>
-<p>Perhaps this seems like a shallow complaint to you. Perhaps you think that railing against canned laughter is like complaining that nuclear detonations are bad for the local bunny population. I don’t care. Go read a vampire novel. To me, laugh tracks are as stupid as we get. […] Cheers will be repeated forever, as will the unseen people guffawing at its barroom banter. And I will always notice this, and it will never become reassuring or quaint. It will always seem stupid, because canned laughter represents the worst qualities of insecure people.</p></blockquote>
-<p>Now that I’ve seen the show in its purest form, I will go to the grave insisting it is the only way <em>M∗A∗S∗H</em> can be watched. Cancel your Disney+ until this superior version widely available. I feel as strongly about this as anything and will spend the rest of my days dying on this hill with the zeal of an obsessed and deranged subredditor. </p>
             ]]>
         </content>
     </entry>
