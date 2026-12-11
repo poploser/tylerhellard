@@ -488,3 +488,10 @@ body.gallery-lightbox-open { overflow: hidden; }
   line-height: 1.4;
 }
 .toot-entry__content .toot-source a { color: #fff; }
+
+
+/* Match the homepage Links card's 4px offset treatment on Mastodon cards. */
+.home-grid .link-stream__items > .toot-entry {
+  border: 1px solid #d4d4d8;
+  box-shadow: 4px 4px 0 #000;
+}
