@@ -10,6 +10,23 @@
     },
     "items": [
         {
+            "id": "https://tylerhellard.com/poploser/weird-little-apps/",
+            "url": "https://tylerhellard.com/poploser/weird-little-apps/",
+            "title": "🔗 Links / #apps",
+            "summary": "🧑‍💻 Weird Little Apps. / Ptolemy, an OS 9 and OS X emulator for Mac. / Egron, a Little Snitch kind of tool.",
+            "content_html": "<p>🧑‍💻 <a href=\"https://weirdlittleapps.com/\"><strong>Weird Little Apps</strong></a>. / <a href=\"https://github.com/dadanobel/ptolemy\"><strong>Ptolemy</strong></a>, an OS 9 and OS X emulator for Mac. / <a href=\"https://github.com/Azzurriii/egron\"><strong>Egron</strong></a>, a Little Snitch kind of tool. </p>",
+            "author": {
+                "name": "Tyler Hellard"
+            },
+            "tags": [
+                   "links",
+                   "collection",
+                   "apps"
+            ],
+            "date_published": "2026-12-12T16:11:00-06:00",
+            "date_modified": "2026-12-12T16:11:00-06:00"
+        },
+        {
             "id": "https://tylerhellard.com/poploser/in-praise-of-the-dilettante/",
             "url": "https://tylerhellard.com/poploser/in-praise-of-the-dilettante/",
             "title": "🔗 In Praise of the Dilettante",
@@ -151,24 +168,6 @@
             ],
             "date_published": "2026-10-30T09:35:00-06:00",
             "date_modified": "2026-12-04T04:53:54-06:00"
-        },
-        {
-            "id": "https://tylerhellard.com/poploser/on-donald-barthelme/",
-            "url": "https://tylerhellard.com/poploser/on-donald-barthelme/",
-            "title": "🔗 On Donald Barthelme",
-            "summary": "📚 A postmodern review of a postmodern writer. “One downstream problem is that, increasingly, people can’t read. This is embarrassing for them—books are still considered cool, somehow, thanks to the same platforms that have distracted us from actually reading them—and distressing to those of us who do it professionally. A result is that literature has become aesthetically conservative.”",
-            "content_html": "<p>📚 A <a href=\"https://harpers.org/archive/2026/12/too-much-sense-lauren-oyler-barthelme-postmodernism/\">postmodern review</a> of a postmodern writer.</p>\n<blockquote>\n<p>“One downstream problem is that, increasingly, people can’t read. This is embarrassing for them—books are still considered cool, somehow, thanks to the same platforms that have distracted us from actually reading them—and distressing to those of us who do it professionally. A result is that literature has become aesthetically conservative.” </p>\n</blockquote>",
-            "author": {
-                "name": "Tyler Hellard"
-            },
-            "tags": [
-                   "postmodernism",
-                   "links",
-                   "critics",
-                   "books"
-            ],
-            "date_published": "2026-10-20T16:05:00-06:00",
-            "date_modified": "2026-12-04T04:53:51-06:00"
         }
     ]
 }
