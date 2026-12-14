@@ -10,6 +10,22 @@
     },
     "items": [
         {
+            "id": "https://tylerhellard.com/poploser/links-videogames/",
+            "url": "https://tylerhellard.com/poploser/links-videogames/",
+            "title": "🔗 Links / #videogames",
+            "summary": "👾 RetroHub, a browser-based emulator that supports over a dozen classic consoles. / Retro Games Lib, a browser-based emulator that supports over a dozen classic consoles. / PlayRetroHub, a browser-based emulator that supports over a dozen classic consoles. I think it’s safe to say that vibe-coding has fully solved the issue of playing old video games inside a browser window. Related: Mothdex, a comprehensive ROM index that categorically does not let you play in the browser.",
+            "content_html": "<p>👾 <a href=\"https://retrohub.top/en\"><strong>RetroHub</strong></a>, a browser-based emulator that supports  over a dozen classic consoles. / <a href=\"https://retrogameslib.com/\"><strong>Retro Games Lib</strong></a>, a browser-based emulator that supports over a dozen classic consoles. / <a href=\"https://playretrohub.com/\"><strong>PlayRetroHub</strong></a>, a browser-based emulator that supports over a dozen classic consoles. </p><p>I think it’s safe to say that vibe-coding has fully solved the issue of playing old video games inside a browser window. </p><p>Related: <a href=\"https://mothdex.net/\"><strong>Mothdex</strong></a>, a comprehensive ROM index that categorically does <em>not</em> let you play in the browser. </p>",
+            "author": {
+                "name": "Tyler Hellard"
+            },
+            "tags": [
+                   "videogames",
+                   "links"
+            ],
+            "date_published": "2026-12-14T07:09:00-06:00",
+            "date_modified": "2026-12-14T08:59:45-06:00"
+        },
+        {
             "id": "https://tylerhellard.com/poploser/how-about-a-nice-game-of-chess-2/",
             "url": "https://tylerhellard.com/poploser/how-about-a-nice-game-of-chess-2/",
             "title": "How About a Nice Game of Chess?",
@@ -154,21 +170,6 @@
             ],
             "date_published": "2026-11-10T08:36:05-06:00",
             "date_modified": "2026-11-10T08:36:05-06:00"
-        },
-        {
-            "id": "https://tylerhellard.com/poploser/mastodon-117566553667643634/",
-            "url": "https://tylerhellard.com/poploser/mastodon-117566553667643634/",
-            "title": "Tooted on November 5, 2026",
-            "summary": "I’m still holding out for the iPhone that isn’t rendered useless by a bandaid. mstdn.ca",
-            "content_html": "<p>I’m still holding out for the iPhone that isn’t rendered useless by a bandaid.</p><p class=\"toot-source\"><small><a href=\"https://mstdn.ca/@poploser/117566553667643634\">mstdn.ca</a></small></p>",
-            "author": {
-                "name": "Tyler Hellard"
-            },
-            "tags": [
-                   "toot"
-            ],
-            "date_published": "2026-11-05T18:00:43-06:00",
-            "date_modified": "2026-11-05T18:00:43-06:00"
         }
     ]
 }
