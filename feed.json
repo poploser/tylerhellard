@@ -10,6 +10,22 @@
     },
     "items": [
         {
+            "id": "https://tylerhellard.com/poploser/wave-of-murmuration/",
+            "url": "https://tylerhellard.com/poploser/wave-of-murmuration/",
+            "title": "🎧 Wave Of Murmuration",
+            "summary": "🎧 New mixtape: Wave Of Murmuration. Featuring: Rubber Band Gun, RIP Magic, Big Data, Ren, Pan Amsterdam, Eels, Everything But the Girl, Star Moles, Pixel Grip, Les Poissons, Michigander, Death Valley Girls, Girl Group, TV Priest, Pixies, GRUB, CLAMM, CAVA, Death From Above 1979, and Shawdowman.",
+            "content_html": "<p>🎧 New mixtape: <a href=\"https://tylerhellard.com/mixtapes/\">Wave Of Murmuration</a>. Featuring: Rubber Band Gun, RIP Magic, Big Data, Ren, Pan Amsterdam, Eels, Everything But the Girl, Star Moles, Pixel Grip, Les Poissons, Michigander, Death Valley Girls, Girl Group, TV Priest, Pixies, GRUB, CLAMM, CAVA, Death From Above 1979, and Shawdowman. </p>",
+            "author": {
+                "name": "Tyler Hellard"
+            },
+            "tags": [
+                   "mixtape",
+                   "links"
+            ],
+            "date_published": "2026-12-16T11:58:08-06:00",
+            "date_modified": "2026-12-16T11:58:08-06:00"
+        },
+        {
             "id": "https://tylerhellard.com/poploser/links-videogames/",
             "url": "https://tylerhellard.com/poploser/links-videogames/",
             "title": "🔗 Links / #videogames",
@@ -155,21 +171,6 @@
             ],
             "date_published": "2026-11-30T11:29:58-06:00",
             "date_modified": "2026-11-30T11:29:58-06:00"
-        },
-        {
-            "id": "https://tylerhellard.com/poploser/mastodon-117592644985808292/",
-            "url": "https://tylerhellard.com/poploser/mastodon-117592644985808292/",
-            "title": "Tooted on November 10, 2026",
-            "summary": "Is it already time for another Medium pivot? Man time flies. mstdn.ca",
-            "content_html": "<p>Is it already time for another Medium pivot? Man time flies.</p><p class=\"toot-source\"><small><a href=\"https://mstdn.ca/@poploser/117592644985808292\">mstdn.ca</a></small></p>",
-            "author": {
-                "name": "Tyler Hellard"
-            },
-            "tags": [
-                   "toot"
-            ],
-            "date_published": "2026-11-10T08:36:05-06:00",
-            "date_modified": "2026-11-10T08:36:05-06:00"
         }
     ]
 }
