@@ -112,6 +112,23 @@
             "date_modified": "2026-12-11T07:13:01-06:00"
         },
         {
+            "id": "https://tylerhellard.com/poploser/survival-ai/",
+            "url": "https://tylerhellard.com/poploser/survival-ai/",
+            "title": "🔗 Links / #collapse",
+            "summary": "🤖 Survival AI. Also: Collapse OS. So that’s encouraging.",
+            "content_html": "<p>🤖 <a href=\"https://github.com/sdalberto/ia-da-sobrevivencia/blob/main/README.en.md\">Survival AI</a>. Also: <a href=\"https://collapseos.org/\">Collapse OS</a>. So that’s encouraging. </p>",
+            "author": {
+                "name": "Tyler Hellard"
+            },
+            "tags": [
+                   "the collapse",
+                   "links",
+                   "ai"
+            ],
+            "date_published": "2026-12-09T16:14:00-06:00",
+            "date_modified": "2026-12-16T14:20:44-06:00"
+        },
+        {
             "id": "https://tylerhellard.com/poploser/the-cat-rave-selector/",
             "url": "https://tylerhellard.com/poploser/the-cat-rave-selector/",
             "title": "🔗 Links / #music",
@@ -157,21 +174,6 @@
             ],
             "date_published": "2026-12-03T13:07:00-06:00",
             "date_modified": "2026-12-04T04:53:47-06:00"
-        },
-        {
-            "id": "https://tylerhellard.com/poploser/mastodon-117706574937275143/",
-            "url": "https://tylerhellard.com/poploser/mastodon-117706574937275143/",
-            "title": "Tooted on November 30, 2026",
-            "summary": "The last time I played a GTA game, it was top down and we mostly just tried to run over Hare Krishnas (I wanna say GTA 2?), which is all to say I am old and very confused these days. mstdn.ca",
-            "content_html": "<p>The last time I played a GTA game, it was top down and we mostly just tried to run over Hare Krishnas (I wanna say GTA 2?), which is all to say I am old and very confused these days.</p><p class=\"toot-source\"><small><a href=\"https://mstdn.ca/@poploser/117706574937275143\">mstdn.ca</a></small></p>",
-            "author": {
-                "name": "Tyler Hellard"
-            },
-            "tags": [
-                   "toot"
-            ],
-            "date_published": "2026-11-30T11:29:58-06:00",
-            "date_modified": "2026-11-30T11:29:58-06:00"
         }
     ]
 }
