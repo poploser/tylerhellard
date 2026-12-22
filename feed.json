@@ -10,6 +10,21 @@
     },
     "items": [
         {
+            "id": "https://tylerhellard.com/poploser/mastodon-117814442462649445/",
+            "url": "https://tylerhellard.com/poploser/mastodon-117814442462649445/",
+            "title": "Tooted on December 19, 2026",
+            "summary": "I’m getting pretty tired of hating to watch all of the sports I ostensibly love to watch. mstdn.ca",
+            "content_html": "<p>I’m getting pretty tired of hating to watch all of the sports I ostensibly love to watch.</p><p class=\"toot-source\"><small><a href=\"https://mstdn.ca/@poploser/117814442462649445\">mstdn.ca</a></small></p>",
+            "author": {
+                "name": "Tyler Hellard"
+            },
+            "tags": [
+                   "toot"
+            ],
+            "date_published": "2026-12-19T12:42:06-06:00",
+            "date_modified": "2026-12-19T12:42:06-06:00"
+        },
+        {
             "id": "https://tylerhellard.com/poploser/survival-ai/",
             "url": "https://tylerhellard.com/poploser/survival-ai/",
             "title": "🔗 Links / #collapse",
@@ -157,22 +172,6 @@
             ],
             "date_published": "2026-12-11T07:13:01-06:00",
             "date_modified": "2026-12-11T07:13:01-06:00"
-        },
-        {
-            "id": "https://tylerhellard.com/poploser/the-cat-rave-selector/",
-            "url": "https://tylerhellard.com/poploser/the-cat-rave-selector/",
-            "title": "🔗 Links / #music",
-            "summary": "🎧 The Cat Rave Selector. I hadn’t noticed the (now quite old) trend of DJs playing to web cams. It’s odd and kind of designed not to be watched at all. / Citizen DJ. / Attention K-Mart Shoppers, an archive of in-store tapes.",
-            "content_html": "<p>🎧 <a href=\"https://thecatrave.com/selector\"><strong>The Cat Rave Selector</strong></a>. I hadn’t noticed the (now quite old) trend of DJs playing to web cams. It’s odd and kind of designed not to be watched at all. / <a href=\"https://citizen-dj.labs.loc.gov/\"><strong>Citizen DJ</strong></a>. / <a href=\"https://www.attentionshoppers.net/\"><strong>Attention K-Mart Shoppers</strong></a>, an archive of in-store tapes. </p>",
-            "author": {
-                "name": "Tyler Hellard"
-            },
-            "tags": [
-                   "music",
-                   "links"
-            ],
-            "date_published": "2026-12-09T08:04:00-06:00",
-            "date_modified": "2026-12-09T14:22:48-06:00"
         }
     ]
 }
